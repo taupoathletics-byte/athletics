@@ -20,6 +20,7 @@ npm run dev                              # portal at /getsetgo/
 | `notion_pull_lessons.mjs` | Pulls the weekly lesson pages + Series Rotations board from Notion and merges them with the local `data/series-meta.json` into `data/lessons.json`. Read-only. |
 | `build_sessions.mjs` | Turns `data/lessons.json` + `data/season-extras.json` into the gated `api/_data/sessions.mjs`. |
 | `import_measurements.mjs` | Turns the club's measurement spreadsheets (`data/measurements/*.csv`) into `src/data/history.ts` for the My Results history table. Read-only on the CSVs. |
+| `normalize_measure_results.mjs` | Normalises existing Notion measure-night results (`1:28:15` → `1:28.15`, `2,45` → `2.45`). Dry run by default; add `--apply`. |
 | `notion_safety_setup.mjs` | Creates the Incident, Hazard and Accident Investigation databases in Notion and prints `INCIDENTS_DB_ID`, `HAZARDS_DB_ID`, `INVESTIGATIONS_DB_ID`. Safe to re-run (reuses databases with the same title). |
 
 **Sources of truth**
@@ -40,6 +41,7 @@ Run Run Jump Throw lives separately in `api/_data/runJumpThrow.mjs` + `api/_data
 ## Tests
 
 ```bash
+node scripts/test_results.mjs         # shared result parsing/formatting and deltas
 node scripts/test_sessions.mjs        # run sheets: data integrity + renders every series/rotation
 node scripts/test_rjt.mjs             # Run Jump Throw: station skills + activity categories resolve
 node scripts/test_rjt_render.mjs      # Run Jump Throw: renders every skill, night and station

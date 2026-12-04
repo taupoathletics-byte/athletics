@@ -172,10 +172,21 @@ node scripts/import_measurements.mjs data/measurements/2024-25.csv data/measurem
 node scripts/import_measurements.mjs data/measurements/2025-26.csv --only "Arlo Anderson,Connor White"
 ```
 
-The table on **My Results** shows one row per event and one column per season,
-with the athlete's PB for each event above it. Athletes who are no longer
-registered stay in the history file but cannot sign in — access codes still come
-from Notion membership.
+**My Results** has three linked views: Progress (a slope chart per event),
+Comparison (previous vs current season, with direction-aware change), and All
+results (filterable by season, event and measure night). Personal bests are
+grouped by Track / Jumps / Throws, and each child has a printable one-page
+season record.
+
+The page is `noindex`; the family access code is sent in the `X-Access-Code`
+header, never the query string. Athletes who are no longer registered stay in
+the history file but cannot sign in - access codes still come from Notion
+membership.
+
+Live results are stored in the Notion **Measure Night Results** database
+(`CLUB_RECORDS_DB_ID`; formerly called "Club Records"). The published club
+records remain a separate historical list in `src/data/clubRecords.ts` and
+`api/_data/clubRecordsBase.mjs`.
 
 ## Get Set Go volunteer dashboard
 

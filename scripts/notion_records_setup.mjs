@@ -1,4 +1,4 @@
-// Create the Notion "Club Records" database linked to Members.
+// Create the Notion "Measure Night Results" database linked to Members.
 const TOKEN = process.env.NOTION_TOKEN;
 const BASE = 'https://api.notion.com/v1';
 const PAGE_ID = '3e20d85f784c819ca575f22bfb38c49b';
@@ -19,7 +19,7 @@ const opt = (names) => names.map((name) => ({ name }));
 
 const db = await api('POST', '/databases', {
   parent: { page_id: PAGE_ID },
-  title: [{ text: { content: 'Club Records' } }],
+  title: [{ text: { content: 'Measure Night Results' } }],
   properties: {
     Name: { title: {} },
     Member: {
@@ -37,5 +37,5 @@ const db = await api('POST', '/databases', {
     Season: { select: { options: opt(['2024-25', '2025-26', '2026-27']) } },
   },
 });
-console.log('Club Records DB created:', db.id);
+console.log('Measure Night Results DB created:', db.id);
 console.log(`CLUB_RECORDS_DB_ID=${db.id}`);

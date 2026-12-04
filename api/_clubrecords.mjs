@@ -3,7 +3,7 @@
 //
 // Shared by /api/clubrecords (the public board) and /api/records (which tells
 // the admin when a result they just saved is a new club record). Everything is
-// computed live from the Club Records database, so correcting or deleting a
+// computed live from the Measure Night Results database, so correcting or deleting a
 // mistyped result in the admin portal also takes it off the board.
 import base from './_data/clubRecordsBase.mjs';
 
@@ -127,7 +127,7 @@ export function publicBoard(rows) {
 
 /**
  * Which of the just-saved results are (or equal) a club record, and what they
- * beat. `savedIds` are Club Records row ids written by this request.
+ * beat. `savedIds` are measure-night result row ids written by this request.
  */
 export function newRecordsFor(rows, savedIds) {
   const saved = new Set(savedIds.map((id) => String(id).replace(/-/g, '')));

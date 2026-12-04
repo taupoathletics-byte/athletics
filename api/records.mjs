@@ -1,5 +1,5 @@
 // Vercel serverless function — read/write the club-night results (the Notion
-// "Club Records" database). Committee only: families use /api/myrecords.
+// "Measure Night Results" database). Committee only: families use /api/myrecords.
 import { hasAdmin, requireAdmin } from './_guard.mjs';
 import { isNotionId, publicError, sameNotionId } from './_safety.mjs';
 import { newRecordsFor } from './_clubrecords.mjs';
@@ -234,7 +234,7 @@ export default async function handler(req, res) {
       if (body.action === 'delete') {
         const { id } = body;
         if (!isNotionId(id)) return send(res, 400, { error: 'a valid record id is required.' });
-        // Only ever archive a page that really is a Club Records row — never a
+        // Only ever archive a page that really is a measure-night result row — never a
         // member, lesson or any other page the integration can reach.
         const page = await notion('GET', `/pages/${id}`);
         if (!sameNotionId(page.parent && page.parent.database_id, RECORDS_DB)) {
