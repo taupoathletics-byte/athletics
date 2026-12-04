@@ -73,6 +73,28 @@ function seasonOf(iso) {
 
 const cleanName = (s) => String(s || '').replace(/\uFFFD/g, '').trim()
 
+/** The key historyFor() uses at runtime: lowercase, no diacritics, single spaces. */
+function nameKey(name) {
+  return cleanName(name)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/**
+ * Spelling variants between the two exports. Each maps to the name on the
+ * current member roster, so one athlete's seasons and PBs stay together.
+ */
+const NAME_ALIASES = new Map([
+  ['goldiie broad', 'Goldie Broad'],
+  ['georgie lempriere-webb', 'Georgia Lempriere-Webb'],
+  ['beauden turnball', 'Beauden Turnbull'],
+  ['thomas turnball', 'Thomas Turnbull'],
+  ['tea bosshart', 'Téa Bosshart'],
+].map(([variant, name]) => [nameKey(variant), name]))
+
 /** Seconds for a track mark ("1:28:15", "9:87", "9.98"), metres for field. */
 function markNumber(event, raw) {
   const s = String(raw || '').replace(/,/g, '.').replace(/[a-z\s]/gi, '')
@@ -118,9 +140,9 @@ function main() {
   const args = process.argv.slice(2)
   const onlyIndex = args.indexOf('--only')
   const only = onlyIndex >= 0 && args[onlyIndex + 1]
-    ? new Set(args[onlyIndex + 1].split(',').map((s) => cleanName(s).toLowerCase()).filter(Boolean))
+    ? new Set(args[onlyIndex + 1].split(',').map(nameKey).filter(Boolean))
     : null
-  const csvArgs = args.filter((a, i) => !a.startsWith('--') && i !== onlyIndex + 1)
+  const csvArgs = args.filter((a, i) => !a.startsWith('--') && (onlyIndex < 0 || i !== onlyIndex + 1))
   if (!csvArgs.length) {
     console.error('Usage: node scripts/import_measurements.mjs <measurements.csv> [more.csv…] [--only "Name,Name"]')
     process.exit(1)
@@ -162,12 +184,13 @@ function main() {
       if (!name) continue
       // Skip notes/headers that might sneak in ("Scoring", "attendance"…).
       if (!/[A-Za-z]/.test(name) || name.length < 3) continue
+      const displayName = NAME_ALIASES.get(nameKey(name)) || name
+      const key = nameKey(displayName)
       for (const col of columns) {
         const raw = String(row[col.index] || '').trim()
         if (!raw || /^(nj|nt)$/i.test(raw)) continue
         if (!plausible(col.event, raw)) continue
-        const key = name.toLowerCase()
-        if (!athletes.has(key)) athletes.set(key, { name, marks: [] })
+        if (!athletes.has(key)) athletes.set(key, { name: displayName, marks: [] })
         const marks = athletes.get(key).marks
         // The same night can appear in two exports — keep one row per event/date.
         if (marks.some((m) => m.event === col.event && m.date === col.date && m.result === raw)) continue
@@ -177,19 +200,20 @@ function main() {
   }
 
   let list = [...athletes.values()].filter((a) => a.marks.length)
-  if (only) list = list.filter((a) => only.has(a.name.toLowerCase()))
+  if (only) list = list.filter((a) => only.has(nameKey(a.name)))
   list.sort((a, b) => a.name.localeCompare(b.name))
   for (const a of list) a.marks.sort((x, y) => x.date.localeCompare(y.date) || x.event.localeCompare(y.event))
 
   const body = `/**
  * Historical club-night measurements, imported from the club's spreadsheets.
  * GENERATED FILE — edit the CSV and re-run:
- *   node scripts/import_measurements.mjs data/measurements/2025-26.csv
+ *   node scripts/import_measurements.mjs ${csvArgs.join(' ')}
  *
  * These are marks recorded before a season was entered in Notion, so athlete
- * names are matched to current members by exact full name. Athletes who are no
- * longer registered still appear here but cannot sign in (access codes come
- * from Notion membership).
+ * names are matched to current members by their normalized name (spelling
+ * variants between the sheets are merged). Athletes who are no longer
+ * registered still appear here but cannot sign in (access codes come from
+ * Notion membership).
  */
 
 export interface HistoryMark {
