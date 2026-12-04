@@ -9,13 +9,17 @@ export function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollToTop />
-      <ClubNotice />
-      <AnnouncementBar />
-      <Header />
+      <div className="print:hidden">
+        <ClubNotice />
+        <AnnouncementBar />
+        <Header />
+      </div>
       <main className="flex-1">
         <Outlet />
       </main>
-      <Footer />
+      <div className="print:hidden">
+        <Footer />
+      </div>
     </div>
   )
 }

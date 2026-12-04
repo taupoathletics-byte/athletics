@@ -140,3 +140,28 @@
     }
   }
 }
+
+/* ── Printable season record ─────────────────────────────────────────────── */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .print-record {
+    display: block !important;
+    break-after: page;
+  }
+
+  .print-record:last-of-type {
+    break-after: auto;
+  }
+
+  body[data-printing='1'] .print-record:not(.print-target) {
+    display: none !important;
+  }
+}
