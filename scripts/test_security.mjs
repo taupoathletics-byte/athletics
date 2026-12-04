@@ -167,7 +167,7 @@ check('attendance: rejects a bad date', badDate.code === 400, `got ${badDate.cod
 
 /* ---------- 6. birthdates never leave the server publicly ---------- */
 
-const fam = await call(myrecords, mockReq('GET', '/api/myrecords?code=CODE0001', null, { 'x-real-ip': '10.0.0.8' }));
+const fam = await call(myrecords, mockReq('GET', '/api/myrecords', null, { 'x-real-ip': '10.0.0.8', 'x-access-code': 'CODE0001' }));
 check('my-records: a family code returns that family only', fam.code === 200 && fam.json.members.length === 1, fam.body);
 const publicBodies = [pub.body, one.body, two.body, ok.body, fam.body].join('\n');
 check('no public response contains a birth date', !publicBodies.includes('2016-05-01') && !/birth/i.test(publicBodies));
@@ -184,7 +184,7 @@ check('access codes: no birth dates or emails', !sheet.body.includes('2016-05-01
 /* ---------- 8. public errors don't leak internals ---------- */
 
 notionDown = true;
-const leak = await call(myrecords, mockReq('GET', '/api/myrecords?code=CODE0001', null, { 'x-real-ip': '10.0.0.9' }));
+const leak = await call(myrecords, mockReq('GET', '/api/myrecords', null, { 'x-real-ip': '10.0.0.9', 'x-access-code': 'CODE0001' }));
 check('my-records: Notion errors are not shown to the public', leak.code === 500 && !/notion|databases|secret/i.test(leak.body), leak.body);
 notionDown = false;
 

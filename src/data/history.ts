@@ -559,7 +559,7 @@ export const history: AthleteHistory[] = [
       {
         "event": "200m",
         "date": "2025-02-20",
-        "result": "31..32",
+        "result": "31.32",
         "season": "2024-25"
       },
       {
@@ -5450,7 +5450,7 @@ export const history: AthleteHistory[] = [
       {
         "event": "60m",
         "date": "2024-11-07",
-        "result": "10.0 4",
+        "result": "10.04",
         "season": "2024-25"
       },
       {
@@ -7791,7 +7791,7 @@ export const history: AthleteHistory[] = [
       {
         "event": "High Jump",
         "date": "2024-11-28",
-        "result": "o.76",
+        "result": "0.76",
         "season": "2024-25"
       },
       {

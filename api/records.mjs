@@ -3,14 +3,13 @@
 import { hasAdmin, requireAdmin } from './_guard.mjs';
 import { isNotionId, publicError, sameNotionId } from './_safety.mjs';
 import { newRecordsFor } from './_clubrecords.mjs';
+import { eventInfo, normalizeResult, parseResult } from '../shared/results.mjs';
 
 export const config = { maxDuration: 60 };
 
 const NOTION = process.env.NOTION_TOKEN;
 const MEMBERS_DB = process.env.MEMBERS_DB_ID || '3e30d85f-784c-81e6-a79b-ca720cb76a5b';
 const RECORDS_DB = process.env.CLUB_RECORDS_DB_ID || '3e30d85f-784c-81e4-a908-f87400031506';
-
-const TIME_EVENTS = ['60m', '100m', '200m', '400m', '800m', '1500m'];
 
 async function notion(method, path, body) {
   const res = await fetch(`https://api.notion.com/v1${path}`, {
@@ -39,20 +38,6 @@ async function queryAll(dbId) {
 
 const rich = (c) => (c ? [{ type: 'text', text: { content: c } }] : []);
 const title = (p) => (p.title || []).map((t) => t.plain_text).join('');
-
-function parseValue(event, text) {
-  const s = String(text || '').trim().replace(/[ms]/gi, '').trim();
-  if (TIME_EVENTS.includes(event)) {
-    const parts = s.split(':').map((x) => parseFloat(x));
-    if (parts.some((x) => isNaN(x))) return null;
-    if (parts.length === 1) return parts[0];
-    if (parts.length === 2) return parts[0] * 60 + parts[1];
-    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-    return null;
-  }
-  const n = parseFloat(s);
-  return isNaN(n) ? null : n;
-}
 
 function readBody(req) {
   return new Promise((resolve) => {
@@ -156,13 +141,16 @@ export default async function handler(req, res) {
         const date = p.Date?.date?.start || '';
         const result = (p.Result?.rich_text || []).map((t) => t.plain_text).join('') || '';
         const season = p.Season?.select?.name || '';
+        const parsed = parseResult(event, result);
         return {
           id: r.id,
           memberId,
           memberName: nameById[memberId] || '',
           event, grade, gender, date, result, season,
-          value: parseValue(event, result),
-          isTime: TIME_EVENTS.includes(event),
+          value: parsed.value,
+          status: parsed.status,
+          note: parsed.note,
+          isTime: eventInfo(event).unit === 'time_s',
           // When the result was last logged — the page's last-edited time, so an
           // overwritten mark shows its new time.
           createdTime: r.last_edited_time || r.created_time || '',
@@ -201,7 +189,7 @@ export default async function handler(req, res) {
         const savedIds = [];
         for (const r of results) {
           const memberId = r && r.memberId;
-          const resultText = String((r && r.result) || '').trim();
+          const resultText = normalizeResult(event, String((r && r.result) || ''));
           if (!memberId || !resultText) continue;
           try {
             const existingId = existingByMember.get(memberId);
@@ -259,6 +247,7 @@ export default async function handler(req, res) {
       const { memberId, memberName, event, grade, gender, date, result, season } = body;
       if (!memberId || !event || !result) return send(res, 400, { error: 'memberId, event and result are required.' });
       if (!isNotionId(memberId)) return send(res, 400, { error: 'invalid member id.' });
+      const resultText = normalizeResult(event, result);
 
       // Overwrite an existing mark for this member + event + season in place,
       // so a re-entered result updates the number instead of adding a second row.
@@ -273,13 +262,13 @@ export default async function handler(req, res) {
       if (existing) {
         await notion('PATCH', `/pages/${existing.id}`, {
           properties: {
-            Result: { rich_text: rich(result) },
+            Result: { rich_text: rich(resultText) },
             ...(grade ? { Grade: { select: { name: grade } } } : {}),
             ...(gender ? { Gender: { select: { name: gender } } } : {}),
             ...(date ? { Date: { date: { start: date } } } : {}),
           },
         });
-        return send(res, 200, { ok: true, id: existing.id, updated: true, newRecords: await recordsSetBy([{ id: existing.id, memberId, name: memberName, event, grade, gender, date, result }]) });
+        return send(res, 200, { ok: true, id: existing.id, updated: true, newRecords: await recordsSetBy([{ id: existing.id, memberId, name: memberName, event, grade, gender, date, result: resultText }]) });
       }
 
       const page = await notion('POST', '/pages', {
@@ -291,11 +280,11 @@ export default async function handler(req, res) {
           Grade: grade ? { select: { name: grade } } : {},
           Gender: gender ? { select: { name: gender } } : {},
           Date: date ? { date: { start: date } } : {},
-          Result: { rich_text: rich(result) },
+          Result: { rich_text: rich(resultText) },
           Season: season ? { select: { name: season } } : {},
         },
       });
-      return send(res, 200, { ok: true, id: page.id, newRecords: await recordsSetBy([{ id: page.id, memberId, name: memberName, event, grade, gender, date, result }]) });
+      return send(res, 200, { ok: true, id: page.id, newRecords: await recordsSetBy([{ id: page.id, memberId, name: memberName, event, grade, gender, date, result: resultText }]) });
     }
 
     return send(res, 405, { error: 'method not allowed' });

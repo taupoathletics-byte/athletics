@@ -5,14 +5,13 @@
 // guessing.
 import { clientIp, publicError, rateLimiter } from './_safety.mjs';
 import { buildBoard } from './_clubrecords.mjs';
+import { eventInfo, gradeForSeason, parseResult } from '../shared/results.mjs';
 
 export const config = { maxDuration: 60 };
 
 const NOTION = process.env.NOTION_TOKEN;
 const MEMBERS_DB = process.env.MEMBERS_DB_ID || '3e30d85f-784c-81e6-a79b-ca720cb76a5b';
 const RECORDS_DB = process.env.CLUB_RECORDS_DB_ID || '3e30d85f-784c-81e4-a908-f87400031506';
-
-const TIME_EVENTS = ['60m', '100m', '200m', '400m', '800m', '1500m'];
 
 async function notion(method, path, body) {
   const res = await fetch(`https://api.notion.com/v1${path}`, {
@@ -42,20 +41,6 @@ async function queryAll(dbId, filter) {
 
 const title = (p) => ((p && p.title) || []).map((t) => t.plain_text).join('');
 const rich = (p) => ((p && p.rich_text) || []).map((t) => t.plain_text).join('');
-
-function parseValue(event, text) {
-  const s = String(text || '').trim().replace(/[ms]/gi, '').trim();
-  if (TIME_EVENTS.includes(event)) {
-    const parts = s.split(':').map((x) => parseFloat(x));
-    if (parts.some((x) => isNaN(x))) return null;
-    if (parts.length === 1) return parts[0];
-    if (parts.length === 2) return parts[0] * 60 + parts[1];
-    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-    return null;
-  }
-  const n = parseFloat(s);
-  return isNaN(n) ? null : n;
-}
 
 function send(res, code, obj) {
   res.statusCode = code;
@@ -140,9 +125,19 @@ export default async function handler(req, res) {
   if (!rec || now >= rec.resetAt) attempts.set(ip, { count: 1, resetAt: now + WINDOW_MS });
   else rec.count += 1;
 
-  const url = new URL(req.url, 'https://taupoathletics.vercel.app');
-  const code = (url.searchParams.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // The access code is a credential: read it from a header, never the query
+  // string, so it does not end up in logs, proxies or Referer headers.
+  const code = String(req.headers['x-access-code'] || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length < 6) return send(res, 400, { error: 'Enter the access code.' });
+
+  const url = new URL(req.url, 'https://taupoathletics.vercel.app');
+  const requestedSeasons = [...new Set(
+    String(url.searchParams.get('seasons') || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => /^\d{4}-\d{2}$/.test(s)),
+  )];
+  const seasons = requestedSeasons.length ? requestedSeasons : ['2026-27'];
 
   try {
     const memberRows = await queryAll(MEMBERS_DB, { property: 'Access code', rich_text: { equals: code } });
@@ -153,10 +148,16 @@ export default async function handler(req, res) {
       const name = title(m.properties.Name || {});
       nameById[m.id] = name;
       const birth = (m.properties['Birth Date']?.date?.start) || '';
-      const age = birth ? 2026 - Number(String(birth).slice(0, 4)) : NaN;
+      const grades = {};
+      for (const season of seasons) {
+        const grade = gradeForSeason(birth, season);
+        if (grade) grades[season] = grade;
+      }
+      const currentSeason = seasons[seasons.length - 1];
       return {
         name,
-        grade: age >= 7 && age <= 14 ? String(age) : '',
+        grade: gradeForSeason(birth, currentSeason),
+        grades,
         gender: (m.properties.Gender?.select?.name) || '',
       };
     });
@@ -170,6 +171,7 @@ export default async function handler(req, res) {
       const memberId = (p.Member?.relation || [])[0]?.id || '';
       const event = p.Event?.select?.name || '';
       const result = rich(p.Result);
+      const parsed = parseResult(event, result);
       return {
         id: r.id,
         memberId,
@@ -180,6 +182,10 @@ export default async function handler(req, res) {
         date: p.Date?.date?.start || '',
         result,
         season: p.Season?.select?.name || '',
+        value: parsed.value,
+        status: parsed.status,
+        note: parsed.note,
+        isTime: eventInfo(event).unit === 'time_s',
       };
     });
 
@@ -200,8 +206,6 @@ export default async function handler(req, res) {
     const records = rows
       .map((r) => ({
         ...r,
-        value: parseValue(r.event, r.result),
-        isTime: TIME_EVENTS.includes(r.event),
         record: holder.has(`${r.event}|${String(r.grade).trim()}|${normGender(r.gender)}|${r.memberName}|${r.date}`),
       }))
       .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
