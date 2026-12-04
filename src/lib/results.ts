@@ -1,6 +1,6 @@
 import { historyFor } from '@/data/history'
 import { clubRecords } from '@/data/clubRecords'
-import { eventInfo, formatDelta, formatResult, parseResult } from '../../shared/results.mjs'
+import { eventInfo, formatDelta, formatResult, formatSeason, parseResult } from '../../shared/results.mjs'
 import type { DeltaResult, EventInfo, ResultStatus } from '../../shared/results.mjs'
 import { sameShotPutWeight, shotPutWeightLabel } from '@/data/shotPutWeights'
 
@@ -223,14 +223,14 @@ function comparisonSummary(rows: ComparisonRow[], previousSeason: string, curren
   }
   let sentence: string
   if (!measuredBoth.length) {
-    sentence = `No events measured in both ${previousSeason ? `${previousSeason} and ${currentSeason}` : 'seasons'} yet.`
+    sentence = `No comparable events measured in both ${previousSeason ? `${formatSeason(previousSeason)} and ${formatSeason(currentSeason)}` : 'seasons'} yet.`
   } else if (!improved.length) {
-    sentence = `No improvements in the ${measuredBoth.length} event${measuredBoth.length === 1 ? '' : 's'} measured in both seasons yet.`
+    sentence = `No improvements in the ${measuredBoth.length} comparable event${measuredBoth.length === 1 ? '' : 's'} measured in both seasons yet.`
   } else {
     const event = biggest?.event ?? improved[0].event
     const delta = biggest?.improvement ?? improved[0].delta
     const unit = delta && eventInfo(event).unit === 'time_s' ? 'seconds' : 'metres'
-    sentence = `Improved in ${improved.length} of ${measuredBoth.length} events measured in both seasons. Biggest gain: ${event}, ${Math.abs(delta?.rawDelta ?? 0).toFixed(2)} ${unit} ${delta?.word ?? 'better'}.`
+    sentence = `Improved in ${improved.length} of ${measuredBoth.length} comparable events measured in both seasons. Biggest gain: ${event}, ${Math.abs(delta?.rawDelta ?? 0).toFixed(2)} ${unit} ${delta?.word ?? 'better'}.`
   }
   return { previousSeason, currentSeason, rows, measuredBoth: measuredBoth.length, improved: improved.length, biggest, sentence }
 }

@@ -156,9 +156,8 @@ export function normalizeResult(event, raw) {
   if (status) {
     if (status === 'no_valid_attempt') {
       const upper = text.toUpperCase()
-      if (upper === 'NH') return 'NJ'
       if (upper === 'NT' || upper === 'NJ') return upper
-      return 'NT'
+      return eventInfo(event).family === 'Jumps' ? 'NJ' : 'NT'
     }
     return text.toUpperCase()
   }
