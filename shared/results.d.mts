@@ -41,6 +41,6 @@ export function seasonStartYear(season: string): number
 export function gradeForSeason(birthDate: string, season: string): string
 export function formatDate(iso: string): string
 export function statusLabel(status: ResultStatus): string
-export function missingLabel(status: ResultStatus): string
+export function missingLabel(status: ResultStatus | 'missing'): string
 export function betterValue(event: string, a: number | null, b: number | null): boolean
 export function formatDelta(event: string, previous: number, current: number): DeltaResult
