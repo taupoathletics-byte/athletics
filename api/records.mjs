@@ -191,12 +191,14 @@ export default async function handler(req, res) {
           const memberId = r && r.memberId;
           const resultText = normalizeResult(event, String((r && r.result) || ''));
           if (!memberId || !resultText) continue;
+          const parsed = parseResult(event, resultText);
           try {
             const existingId = existingByMember.get(memberId);
             if (existingId) {
               await notion('PATCH', `/pages/${existingId}`, {
                 properties: {
                   Result: { rich_text: rich(resultText) },
+                  Status: { select: { name: parsed.status } },
                   ...(grade ? { Grade: { select: { name: grade } } } : {}),
                   ...((r && r.gender) ? { Gender: { select: { name: r.gender } } } : {}),
                   ...(date ? { Date: { date: { start: date } } } : {}),
@@ -215,6 +217,7 @@ export default async function handler(req, res) {
                   Gender: (r && r.gender) ? { select: { name: r.gender } } : {},
                   Date: date ? { date: { start: date } } : {},
                   Result: { rich_text: rich(resultText) },
+                  Status: { select: { name: parsed.status } },
                   Season: season ? { select: { name: season } } : {},
                 },
               });
@@ -248,6 +251,7 @@ export default async function handler(req, res) {
       if (!memberId || !event || !result) return send(res, 400, { error: 'memberId, event and result are required.' });
       if (!isNotionId(memberId)) return send(res, 400, { error: 'invalid member id.' });
       const resultText = normalizeResult(event, result);
+      const parsed = parseResult(event, resultText);
 
       // Overwrite an existing mark for this member + event + season in place,
       // so a re-entered result updates the number instead of adding a second row.
@@ -263,6 +267,7 @@ export default async function handler(req, res) {
         await notion('PATCH', `/pages/${existing.id}`, {
           properties: {
             Result: { rich_text: rich(resultText) },
+            Status: { select: { name: parsed.status } },
             ...(grade ? { Grade: { select: { name: grade } } } : {}),
             ...(gender ? { Gender: { select: { name: gender } } } : {}),
             ...(date ? { Date: { date: { start: date } } } : {}),
@@ -281,6 +286,7 @@ export default async function handler(req, res) {
           Gender: gender ? { select: { name: gender } } : {},
           Date: date ? { date: { start: date } } : {},
           Result: { rich_text: rich(resultText) },
+          Status: { select: { name: parsed.status } },
           Season: season ? { select: { name: season } } : {},
         },
       });
