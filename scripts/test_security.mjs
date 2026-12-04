@@ -169,6 +169,10 @@ check('attendance: rejects a bad date', badDate.code === 400, `got ${badDate.cod
 
 const fam = await call(myrecords, mockReq('GET', '/api/myrecords', null, { 'x-real-ip': '10.0.0.8', 'x-access-code': 'CODE0001' }));
 check('my-records: a family code returns that family only', fam.code === 200 && fam.json.members.length === 1, fam.body);
+check('my-records: derives grade by season', fam.json.members[0].grades?.['2026-27'] === '10', fam.body);
+check('my-records: returns parsed result status', fam.json.records[0]?.status === 'measured', fam.body);
+const queryOnly = await call(myrecords, mockReq('GET', '/api/myrecords?code=CODE0001', null, { 'x-real-ip': '10.0.0.18' }));
+check('my-records: refuses a code in the query string', queryOnly.code === 400, `got ${queryOnly.code}`);
 const publicBodies = [pub.body, one.body, two.body, ok.body, fam.body].join('\n');
 check('no public response contains a birth date', !publicBodies.includes('2016-05-01') && !/birth/i.test(publicBodies));
 
