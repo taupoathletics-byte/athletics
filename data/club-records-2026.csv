@@ -1,0 +1,151 @@
+event,grade,gender,names,dates,marks
+60m,7,F,Mackenzie Meihana,16-Mar-23,00:10.73
+60m,7,M,Arlo Anderson,12-Mar-26,00:09:87
+60m,8,F,Te Rerewai Meihana,25-Mar-21,00:09:14
+60m,8,M,Lachlan Putt,15-Feb-24,00:09.04
+60m,9,F,Alexandra Murphy,12-Mar-26,00:09:32
+60m,9,M,Knox Short,07-Nov-24,00:08.84
+60m,10,F,Petra Tanner,12-Mar-26,00:08.30
+60m,10,M,Knox Short,12-Mar-26,00:08.15
+60m,11,F,Téa Bosshart,12-Mar-26,00:8:80
+60m,11,M,Beauden Turnbull,12-Mar-26,00:08:70
+60m,12,F,Mikayla Blackbourn,12-Mar-26,00:09.30
+60m,12,M,Charlie McCormack,16-Mar-23,00:08.64
+60m,13,F,Chloe McCallum,16-Mar-23,00:09.51
+60m,13,M,Leo Whelan,12-Mar-26,00:08:44
+60m,14,F,Kaiah Bosshart,12-Mar-26,00:10:21
+100m,7,F,Mackenzie Meihana,2-Mar-23,00:15.0
+100m,7,M,Arlo Anderson,06-Nov-25,00:16:64
+100m,8,F,Te Rerewai Meihana,18-Feb-21,00:15:59
+100m,8,M,Lukas Haver,18-Feb-21,00:15.63
+100m,9,F,Mackenzie Meihana,13-Feb-25,00:15.14
+100m,9,M,Lachlan Putt,13-Feb-25,00:14.4
+100m,10,F,Petra Tanner,06-Nov-25,00:14.11
+100m,10,M,Knox Short,06-Nov-25,00:13:53
+100m,11,F,Téa Bosshart,06-Nov-25,00:13:63
+100m,11,M,Beauden Turnbull,06-Nov-25,00:14.04
+100m,12,F,Arizona Keys,06-Nov-25,00:13.6
+100m,12,M,Charlie McCormack,2-Mar-23,00:14.3
+100m,13,F,Kamaia Minhinnick,18-Feb-21,00:13.71
+100m,13,M,Austin Pask,07-Nov-24,00:13.18
+100m,14,F,Kaiah Bosshart,06-Nov-25,00:14:88
+100m,14,M,Austin Pask,06-Nov-25,00:12:09
+200m,7,F,Georgia James,12-Feb-26,00:38:43
+200m,7,M,Arlo Anderson,12-Feb-26,00:36:55
+200m,8,F,Te Rerewai Meihana,11-Feb-21,00:34:72
+200m,8,M,Knox Short,07-Dec-23,00:34:87
+200m,9,F,Mackenzie Meihana,20-Feb-25,00:34:54
+200m,9,M,Knox Short,20-Feb-25,00:34:40
+200m,10,F,Petra Tanner,12-Feb-26,00:30:8
+200m,10,M,Knox Short,12-Feb-26,00:29:84
+200m,11,F,Jessica Rakei,12-Feb-26,00:30.41
+200m,11,M,Ben Matthews,07-Dec-23,00:32:20
+200m,12,F,Te Rerewai Meihana,20-Feb-25,00:29:80
+200m,12,M,Jayden Comber,12-Feb-26,00:31:67
+200m,13,F,Kelsey Keys,20-Feb-25,00:32:31
+200m,13,M,Austin Pask,20-Feb-25,00:27:83
+200m,14,M,Austin Pask,12-Feb-26,00:27:87
+400m,7,F,Mackenzie Meihana,10-Nov-22,01:28:41
+400m,7,M,Arlo Anderson,06-Nov-25,01:28:15
+400m,8,F,Te Rerewai Meihana,10-Dec-20,01:22:24
+400m,8,M,Lukas Haver,25-Feb-21,01:22:27
+400m,9,F,Te Rerewai Meihana,17-Feb-22,01:19:3
+400m,9,M,Knox Short,27-Mar-25,01:15:61
+400m,10,F,Mackenzie Meihana,06-Nov-25,01:13:59
+400m,10,M,Knox Short,06-Nov-25,01:17:02
+400m,11,F,Te Rerewai Meihana,23-Nov-23,01:11:94
+400m,11,M,Ben Matthews,23-Nov-23,01:21:01
+400m,12,F,Arizona Keys,06-Nov-25,01:16:09
+400m,12,M,Charlie McCormack,10-Nov-22,01.14.10
+400m,13,F,Kaiah Bosshart,27-Mar-25,01:24:90
+400m,13,M,Zander Van den Berg,23-Nov-23,01:10:45
+400m,14,F,Maddie Wroe,25-Feb-21,01:17:03
+400m,14,M,Elias Drinnan,25-Feb-21,01:04:47
+800m,7,F,Mackenzie Meihana,09-Mar-23,03:20:88
+800m,7,M,Zane Pritchard,14-Mar-24,03:11:00
+800m,8,F,Katie Cuttriss,26-Feb-26,03:26:60
+800m,8,M,Lachlan Putt,14-Mar-24,03:00:00
+800m,9,F,Mackenzie Meihana,05-Dec-24,03:15:07
+800m,9,M,Knox Short,05-Dec-24,02:56:91
+800m,10,F,Te Rerewai Meihana,09-Mar-23,02:48:88
+800m,10,M,Knox Short,26-Feb-26,02:46:30
+800m,11,F,Te Rerewai Meihana,14-Mar-24,02:43:00
+800m,11,M,Connor White,26-Feb-26,02:29:10
+800m,12,F,Te Rerewai Meihana,05-Dec-24,02:44:00
+800m,12,M,Lukas Haver,05-Dec-24,02:54:00
+800m,13,F,Kelsey Keys,05-Dec-24,02:59:00
+800m,13,M,Austin Pask,05-Dec-24,02:51:00
+800m,14,F,Ashlee Partelow,25-Feb-21,03:02:20
+800m,14,M,Elias Drinnan,25-Feb-21,02:44:24
+1500m,10,F,Kiara Bullock,28-Mar-24,06:13:28
+1500m,10,M,Thomas Drake,24-Nov-22,06:42
+1500m,11,F,Te Rerewai Meihana,28-Mar-24,05:48:89
+1500m,11,M,David Haver,13-Feb-25,05:38:61
+1500m,12,F,Te Rerewai Meihana,13-Feb-25,05:53:30
+1500m,12,M,Lukas Haver,13-Feb-25,05:42:27
+1500m,13,F,Kelsey Keys,13-Feb-25,06:04:01
+1500m,13,M,Austin Pask,13-Feb-25,05:36:72
+Long Jump,7,F,Mackenzie Meihana,09-Mar-23,3.4
+Long Jump,7,M,Arlo Anderson,06-Nov-25,2.99
+Long Jump,8,F,Te Rerewai Meihana,25-Feb-21,3.49
+Long Jump,8,M,Knox Short,16-Nov-23,3.42
+Long Jump,9,F,Alexandra Murphy,06-Nov-25,3.73
+Long Jump,9,M,Knox Short,27-Feb-25,3.75
+Long Jump,10,F,Petra Tanner,26-Feb-26,4.25
+Long Jump,10,M,Knox Short,06-Nov-25,4.22
+Long Jump,11,F,Téa Bosshart,06-Nov-25,4.27
+Long Jump,11,M,Dante Minhinnick,25-Feb-21,4.71
+Long Jump,12,F,Te Rerewai Meihana,27-Feb-25,4.56
+Long Jump,12,M,Max McGregor-Lynn,27-Feb-25,4.07
+Long Jump,13,F,Kamaia Minhinnick,02-Dec-20,4.26
+Long Jump,13,M,Zander Van den Berg,16-Nov-23,4.46
+Long Jump,14,F,Kaiah Bosshart,06-Nov-25,3.90
+Long Jump,14,M,Austin Pask,06-Nov-25,5.07
+High Jump,7,F,Mackenzie Meihana,02-Mar-23,0.89
+High Jump,7,M,Knox Short,02-Mar-23,1.08
+High Jump,8,F,Téa Bosshart,02-Mar-23,1.10
+High Jump,8,M,Knox Short,07-Mar-24,1.15
+High Jump,9,F,Jessica Rakei | Alexandra Murphy,07-Mar-24 | 27-Nov-25,1.10 | 1.10
+High Jump,9,M,Lachlan Putt,28-Nov-24,1.15
+High Jump,10,F,Te Rerewai Meihana,02-Mar-23,1.16
+High Jump,10,M,Knox Short,27-Nov-25,1.20
+High Jump,11,F,Te Rerewai Meihana,07-Mar-24,1.32
+High Jump,11,M,Dante Minhinnick,11-Feb-21,1.30
+High Jump,12,F,Te Rerewai Meihana,28-Nov-24,1.34
+High Jump,12,M,Charlie McCormack | Nathaniel McCormack,02-Mar-23 | 02-Mar-23,1.22 | 1.22
+High Jump,13,F,Te Rerewai Meihana,27-Nov-25,1.37
+High Jump,13,M,Austin Pask,28-Nov-24,1.40
+High Jump,14,F,Charlotte White,07-Mar-24,0.98
+High Jump,14,M,Austin Pask,27-Nov-25,1.65
+Shot Put,7,F,Mackenzie Meihana,02-Mar-23,5.8
+Shot Put,7,M,Leo Smith,02-Mar-23,7.7
+Shot Put,8,F,Jessica Rakei,02-Mar-23,5.38
+Shot Put,8,M,Te Kohu Meihana,06-Nov-25,6.29
+Shot Put,9,F,Mackenzie Meihana,02-Mar-23,6.11
+Shot Put,9,M,Knox Short,02-Mar-23,8.07
+Shot Put,10,F,Te Rerewai Meihana,02-Mar-23,6.5
+Shot Put,10,M,Knox Short,06-Nov-25,8.42
+Shot Put,11,F,Jessica Rakei,06-Nov-25,6.67
+Shot Put,11,M,Dante Minhinnick,10-Dec-20,10.9
+Shot Put,12,F,Te Rerewai Meihana,05-Dec-24,6.29
+Shot Put,12,M,Lukas Haver,05-Dec-24,6.94
+Shot Put,13,F,Kamaia Minhinnick,10-Dec-20,9.91
+Shot Put,13,M,Brooke Mercer,06-Nov-25,7.91
+Shot Put,14,F,Kaiah Bosshart,06-Nov-25,5.82
+Shot Put,14,M,Austin Pask,06-Nov-25,7.18
+Discus,7,F,Mackenzie Meihana,09-Feb-23,9.62
+Discus,7,M,Leo Smith,09-Feb-23,12.26
+Discus,8,F,Te Rerewai Meihana,04-Feb-21,14.21
+Discus,8,M,Te Kohu Meihana,27-Nov-25,16.45
+Discus,9,F,Mackenzie Meihana,06-Mar-25,15.59
+Discus,9,M,Leon Lempriere-Webb,26-Feb-26,22.12
+Discus,10,F,Mackenzie Meihana,27-Nov-25,18.30
+Discus,10,M,Knox Short,26-Feb-26,20.93
+Discus,11,F,Jessica Rakei,26-Feb-26,19.16
+Discus,11,M,Dante Minhinnick,17-Feb-22,22.73
+Discus,12,F,Te Rerewai Meihana,06-Mar-25,24.39
+Discus,12,M,Lukas Haver,06-Mar-25,20.92
+Discus,13,F,Te Rerewai Meihana,27-Nov-25,21.03
+Discus,13,M,Brooke Mercer,26-Feb-26,25.52
+Discus,14,F,Kaiah Bosshart,26-Feb-26,14.92
+Discus,14,M,Austin Pask,26-Feb-26,21.11

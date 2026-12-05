@@ -34,7 +34,7 @@ const rec = (n, memberIdx, event, grade, gender, result, date = '2026-10-22') =>
 let records = [
   rec(1, 1, '60m', '7', 'F', '10.73'), // equals Mackenzie Meihana 00:10.73
   rec(2, 2, 'Long Jump', '9', 'M', '3.10'), // worse than Knox Short 3.75
-  rec(3, 3, 'Discus', '10', 'M', '9.0'), // worse than Benji Farrar 14.9
+  rec(3, 3, 'Discus', '10', 'M', '9.0'), // worse than Knox Short 20.93
 ];
 let created = 0;
 
@@ -106,9 +106,9 @@ check('public board: worse marks are not shown', !/Slow Boy|Hidden Kid/.test(pub
 check('public board: no member ids or other results', !/memberId|00000000-0000/.test(pub.body));
 
 // Admin saves a record-breaking result (single entry)
-const save = await call(records_, mockReq('POST', '/api/records', JSON.stringify({ memberId: members[0].id, memberName: 'Fast Girl', event: '60m', grade: '9', gender: 'F', date: '2026-11-12', result: '9.5', season: '2026-27' }), admin));
+const save = await call(records_, mockReq('POST', '/api/records', JSON.stringify({ memberId: members[0].id, memberName: 'Fast Girl', event: '60m', grade: '9', gender: 'F', date: '2026-11-12', result: '9.20', season: '2026-27' }), admin));
 const nr = save.json.newRecords || [];
-check('save: tells the admin it is a new record, even before Notion indexes it', nr.length === 1 && nr[0].name === 'Fast Girl' && !nr[0].tie && nr[0].previous?.names.join() === 'Jessica Rakei', save.body);
+check('save: tells the admin it is a new record, even before Notion indexes it', nr.length === 1 && nr[0].name === 'Fast Girl' && !nr[0].tie && nr[0].previous?.names.join() === 'Alexandra Murphy', save.body);
 const plain = await call(records_, mockReq('POST', '/api/records', JSON.stringify({ memberId: members[2].id, memberName: 'Slow Boy', event: 'Shot Put', grade: '9', gender: 'M', date: '2026-11-12', result: '4.0', season: '2026-27' }), admin));
 check('save: an ordinary result is not a record', plain.code === 200 && (plain.json.newRecords || []).length === 0);
 
@@ -129,7 +129,7 @@ check('public board: bulk record shows too', slot(pub.json, 'Long Jump', 9, 'M')
 const fix = await call(records_, mockReq('POST', '/api/records', JSON.stringify({ memberId: members[0].id, memberName: 'Fast Girl', event: '60m', grade: '9', gender: 'F', date: '2026-11-12', result: '10.5', season: '2026-27' }), admin));
 check('correction: no record any more', (fix.json.newRecords || []).length === 0);
 pub = await call(clubrecords, mockReq('GET', '/api/clubrecords'));
-check('public board: the old record is back after the correction', slot(pub.json, '60m', 9, 'F').holders[0].name === 'Jessica Rakei');
+check('public board: the old record is back after the correction', slot(pub.json, '60m', 9, 'F').holders[0].name === 'Alexandra Murphy');
 
 // First-ever record for a slot the sheet doesn't have
 const first = buildBoard([{ id: 'x', name: 'New Kid', event: '1500m', grade: '7', gender: 'M', date: '2026-11-12', result: '7:10' }]).find((s) => s.event === '1500m' && s.grade === '7');

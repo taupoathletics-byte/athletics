@@ -1,5 +1,6 @@
-// Club Records: the historical sheet (api/_data/clubRecordsBase.mjs, as at the
-// end of 2024/25) merged with club-night results that beat or equal it.
+// Club Records: the historical sheet plus the 2025/26 measurement exports
+// (api/_data/clubRecordsBase.mjs), merged with club-night results that beat or
+// equal it.
 //
 // Shared by /api/clubrecords (the public board) and /api/records (which tells
 // the admin when a result they just saved is a new club record). Everything is

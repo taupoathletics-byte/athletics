@@ -1,8 +1,8 @@
 /**
- * Type declaration for clubRecordsBase.mjs — the historical club-records
- * sheet (as at the end of the 2024/25 season), kept as a data module so the
- * server (api/_clubrecords.mjs) and the site (src/data/clubRecords.ts) share
- * one source of truth.
+ * Type declaration for clubRecordsBase.mjs - the club-records sheet (as at
+ * the end of the 2025/26 season), kept as a data module so the server
+ * (api/_clubrecords.mjs) and the site (src/data/clubRecords.ts) share one
+ * source of truth.
  */
 export interface ClubRecordsSheetRow {
   grade: number
