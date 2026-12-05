@@ -995,6 +995,13 @@ function renderDashboard() {
 
 const RECORD_EVENTS = ['60m', '100m', '200m', '400m', '800m', '1500m', 'Long Jump', 'High Jump', 'Shot Put', 'Discus'];
 const RECORD_GRADES = ['7', '8', '9', '10', '11', '12', '13', '14'];
+const ordinal = (n) => {
+  const value = Number(n);
+  if (!Number.isInteger(value) || value < 1) return '';
+  const mod100 = value % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${value}th`;
+  return `${value}${value % 10 === 1 ? 'st' : value % 10 === 2 ? 'nd' : value % 10 === 3 ? 'rd' : 'th'}`;
+};
 let recordMembers = [];
 let recordAll = [];
 
@@ -1292,9 +1299,10 @@ function renderBulkTables() {
       <tr${prev ? ' class="bulk-row--done"' : ''}>
         <td>${esc(m.name)}</td>
         <td class="bulk-last">${prev
-          ? `<span class="bulk-last__value" title="${esc(tip)}">${esc(prev.result)}</span><span class="bulk-last__when">${esc(when)}</span>`
+          ? `<span class="bulk-last__value" title="${esc(tip)}">${esc(prev.result)}${prev.record.place ? ` · ${esc(ordinal(prev.record.place))}` : ''}</span><span class="bulk-last__when">${esc(when)}</span>`
           : '<span class="bulk-last__none">not recorded</span>'}</td>
         <td><input type="text" class="bulk-result" data-id="${esc(m.id)}" data-name="${esc(m.name)}" data-gender="${gender}" placeholder="e.g. 10.73"></td>
+        <td><input type="number" min="1" max="99" class="bulk-place" data-id="${esc(m.id)}" placeholder="—" title="Optional place, e.g. 3 for high-jump countback"></td>
       </tr>`;
   };
 
@@ -1307,7 +1315,7 @@ function renderBulkTables() {
       ${list.length ? `
       <div class="table-wrap">
         <table class="data-table bulk-rows">
-          <thead><tr><th>Name</th><th class="bulk-last-col">Last recorded</th><th class="bulk-result-col">Result</th></tr></thead>
+          <thead><tr><th>Name</th><th class="bulk-last-col">Last recorded</th><th class="bulk-result-col">Result</th><th class="bulk-place-col">Place</th></tr></thead>
           <tbody>${list.map((m) => rowHTML(m, gender)).join('')}</tbody>
         </table>
       </div>` : `<p class="bulk-empty">No ${gender === 'F' ? 'girls' : 'boys'} in grade ${esc(grade)}.</p>`}
@@ -1337,7 +1345,9 @@ async function saveBulk() {
   const results = [];
   $$('#bulk-tables .bulk-result').forEach((input) => {
     const v = input.value.trim();
-    if (v) results.push({ memberId: input.dataset.id, memberName: input.dataset.name, gender: input.dataset.gender, result: v });
+    if (!v) return;
+    const place = input.closest('tr')?.querySelector('.bulk-place')?.value.trim();
+    results.push({ memberId: input.dataset.id, memberName: input.dataset.name, gender: input.dataset.gender, result: v, ...(place ? { place } : {}) });
   });
   if (results.length && !(await confirmResults(event, grade, results))) return;
   if (!results.length) {
@@ -1362,7 +1372,7 @@ async function saveBulk() {
     saved.classList.remove('hidden');
     showNewRecords(data.newRecords, saved);
     if (data.skipped && data.skipped.length) console.warn('bulk save skipped:', data.skipped);
-    $$('#bulk-tables .bulk-result').forEach((i) => { i.value = ''; });
+    $$('#bulk-tables .bulk-result, #bulk-tables .bulk-place').forEach((i) => { i.value = ''; });
     // Re-pull so the marks just saved show up in the "Last recorded" column.
     refreshAfterBulkSave();
   } catch (e) {
@@ -1803,12 +1813,13 @@ function showMemberRecords(member) {
       <p class="lookup-code">Nights attended&nbsp; <strong>${esc(member.nights ?? 0)}</strong></p>
       ${rows.length ? `
         <table class="lookup-table">
-          <thead><tr><th>Event</th><th>Grade</th><th>Result</th><th>Date</th><th>Season</th><th></th></tr></thead>
+          <thead><tr><th>Event</th><th>Grade</th><th>Result</th><th>Place</th><th>Date</th><th>Season</th><th></th></tr></thead>
           <tbody>${rows.map((r) => `
             <tr>
               <td>${esc(r.event)}</td>
               <td>${esc(r.grade)}${esc(r.gender)}</td>
               <td>${esc(fmt(r))}</td>
+              <td>${r.place ? esc(ordinal(r.place)) : ''}</td>
               <td>${esc(r.date)}</td>
               <td>${esc(r.season)}</td>
               <td class="lookup-delete">
@@ -2000,6 +2011,10 @@ function openRecordForm(member) {
         <input type="text" id="rec-result" placeholder="e.g. 10.73 or 3.40">
       </div>
       <div class="field">
+        <label for="rec-place">Place <span class="rec-hint">(optional; use for high-jump countback)</span></label>
+        <input type="number" id="rec-place" min="1" max="99" placeholder="e.g. 3">
+      </div>
+      <div class="field">
         <label for="rec-season">Season</label>
         <select id="rec-season"><option value="2026-27">2026-27</option><option value="2025-26">2025-26</option><option value="2024-25">2024-25</option></select>
       </div>
@@ -2022,6 +2037,7 @@ async function saveRecord(member, overlay) {
   const gender = $('#rec-gender').value;
   const date = $('#rec-date').value;
   const result = $('#rec-result').value.trim();
+  const place = $('#rec-place').value.trim();
   const season = $('#rec-season').value;
   if (!result) { $('#rec-result').focus(); return; }
   if (!(await confirmResults(event, grade, [{ memberName: member.name, gender, result }]))) return;
@@ -2032,7 +2048,7 @@ async function saveRecord(member, overlay) {
     const res = await authedFetch('/api/records', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ memberId: member.id, memberName: member.name, event, grade, gender, date, result, season }),
+      body: JSON.stringify({ memberId: member.id, memberName: member.name, event, grade, gender, date, result, season, ...(place ? { place } : {}) }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'Save failed');

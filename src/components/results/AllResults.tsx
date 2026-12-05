@@ -7,6 +7,12 @@ interface AllResultsProps {
   showAthlete?: boolean
 }
 
+function ordinal(n: number): string {
+  const mod100 = n % 100
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`
+  return `${n}${n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th'}`
+}
+
 export function AllResults({ rows, showAthlete = false }: AllResultsProps) {
   const seasons = useMemo(() => [...new Set(rows.map((r) => r.season).filter(Boolean))].sort().reverse(), [rows])
   const events = useMemo(
@@ -70,6 +76,7 @@ export function AllResults({ rows, showAthlete = false }: AllResultsProps) {
                   {showAthlete && <th className="px-4 py-3 font-semibold">Athlete</th>}
                   <th className="px-4 py-3 font-semibold">Event</th>
                   <th className="px-4 py-3 font-semibold">Result</th>
+                  <th className="px-4 py-3 font-semibold">Place</th>
                   <th className="px-4 py-3 font-semibold">Status</th>
                   <th className="px-4 py-3 font-semibold">Grade</th>
                   <th className="px-4 py-3 font-semibold">Date</th>
@@ -92,6 +99,7 @@ export function AllResults({ rows, showAthlete = false }: AllResultsProps) {
                       )}
                       {r.note && <span className="mt-1 block text-xs text-on-surface-variant">{r.note}</span>}
                     </td>
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-on-surface-variant">{r.place ? ordinal(r.place) : '—'}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-on-surface-variant">{statusLabel(r.status)}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-on-surface-variant">{r.grade || '—'}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-on-surface-variant">{formatDate(r.date)}</td>

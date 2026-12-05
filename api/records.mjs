@@ -38,6 +38,14 @@ async function queryAll(dbId) {
 
 const rich = (c) => (c ? [{ type: 'text', text: { content: c } }] : []);
 const title = (p) => (p.title || []).map((t) => t.plain_text).join('');
+const placeNumber = (v) => {
+  const n = Number(v);
+  return Number.isInteger(n) && n > 0 && n < 100 ? n : null;
+};
+const placeProp = (v) => {
+  const n = placeNumber(v);
+  return n == null ? {} : { Place: { number: n } };
+};
 
 function readBody(req) {
   return new Promise((resolve) => {
@@ -74,6 +82,7 @@ export async function recordRows() {
       gender: p.Gender?.select?.name || '',
       date: p.Date?.date?.start || '',
       result: (p.Result?.rich_text || []).map((t) => t.plain_text).join(''),
+      place: p.Place?.number ?? null,
     };
   });
 }
@@ -147,6 +156,7 @@ export default async function handler(req, res) {
           memberId,
           memberName: nameById[memberId] || '',
           event, grade, gender, date, result, season,
+          place: placeNumber(p.Place?.number),
           value: parsed.value,
           status: parsed.status,
           note: parsed.note,
@@ -192,6 +202,7 @@ export default async function handler(req, res) {
           const resultText = normalizeResult(event, String((r && r.result) || ''));
           if (!memberId || !resultText) continue;
           const parsed = parseResult(event, resultText);
+          const place = placeNumber(r && r.place);
           try {
             const existingId = existingByMember.get(memberId);
             if (existingId) {
@@ -199,6 +210,7 @@ export default async function handler(req, res) {
                 properties: {
                   Result: { rich_text: rich(resultText) },
                   Status: { select: { name: parsed.status } },
+                  ...placeProp(place),
                   ...(grade ? { Grade: { select: { name: grade } } } : {}),
                   ...((r && r.gender) ? { Gender: { select: { name: r.gender } } } : {}),
                   ...(date ? { Date: { date: { start: date } } } : {}),
@@ -218,6 +230,7 @@ export default async function handler(req, res) {
                   Date: date ? { date: { start: date } } : {},
                   Result: { rich_text: rich(resultText) },
                   Status: { select: { name: parsed.status } },
+                  ...placeProp(place),
                   Season: season ? { select: { name: season } } : {},
                 },
               });
@@ -252,6 +265,7 @@ export default async function handler(req, res) {
       if (!isNotionId(memberId)) return send(res, 400, { error: 'invalid member id.' });
       const resultText = normalizeResult(event, result);
       const parsed = parseResult(event, resultText);
+      const place = placeNumber(body.place);
 
       // Overwrite an existing mark for this member + event + season in place,
       // so a re-entered result updates the number instead of adding a second row.
@@ -268,6 +282,7 @@ export default async function handler(req, res) {
           properties: {
             Result: { rich_text: rich(resultText) },
             Status: { select: { name: parsed.status } },
+            ...placeProp(place),
             ...(grade ? { Grade: { select: { name: grade } } } : {}),
             ...(gender ? { Gender: { select: { name: gender } } } : {}),
             ...(date ? { Date: { date: { start: date } } } : {}),
@@ -287,6 +302,7 @@ export default async function handler(req, res) {
           Date: date ? { date: { start: date } } : {},
           Result: { rich_text: rich(resultText) },
           Status: { select: { name: parsed.status } },
+          ...placeProp(place),
           Season: season ? { select: { name: season } } : {},
         },
       });

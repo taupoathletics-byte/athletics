@@ -34,6 +34,7 @@ const db = await api('POST', '/databases', {
     Gender: { select: { options: opt(['F', 'M']) } },
     Date: { date: {} },
     Result: { rich_text: {} },
+    Place: { number: {} },
     Status: { select: { options: opt(['measured', 'no_valid_attempt', 'dnf', 'absent', 'not_held']) } },
     Season: { select: { options: opt(['2024-25', '2025-26', '2026-27']) } },
   },

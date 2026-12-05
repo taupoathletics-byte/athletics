@@ -182,6 +182,7 @@ export default async function handler(req, res) {
         date: p.Date?.date?.start || '',
         result,
         season: p.Season?.select?.name || '',
+        place: typeof p.Place?.number === 'number' ? p.Place.number : null,
         value: parsed.value,
         status: parsed.status,
         note: parsed.note,

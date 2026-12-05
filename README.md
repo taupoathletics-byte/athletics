@@ -183,6 +183,10 @@ header, never the query string. Athletes who are no longer registered stay in
 the history file but cannot sign in - access codes still come from Notion
 membership.
 
+Measure-night entry has an optional **Place** field. It is recorded on the
+Notion result and shown in My Results and the results email, so high-jump
+countback (same height, different place) can be recorded by hand.
+
 Live results are stored in the Notion **Measure Night Results** database
 (`CLUB_RECORDS_DB_ID`; formerly called "Club Records"). The published club
 records remain a separate historical list in `src/data/clubRecords.ts` and

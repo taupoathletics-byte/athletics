@@ -1450,6 +1450,7 @@ body {
 }
 .bulk-rows td { vertical-align: middle; }
 .bulk-result-col { width: 140px; }
+.bulk-place-col { width: 72px; }
 
 /* "Last recorded" — what is already saved for this event + season, so nobody
    re-enters a mark blind, plus when that record was logged. */
@@ -1472,10 +1473,20 @@ body {
   font-size: 0.95rem;
   text-align: center;
 }
-.bulk-rows .bulk-result:focus {
+.bulk-rows .bulk-result:focus,
+.bulk-rows .bulk-place:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 2px var(--primary-container, #cfe1f0);
+}
+.bulk-rows .bulk-place {
+  width: 100%;
+  padding: 6px 4px;
+  border: 1px solid var(--outline-variant, #dec0b6);
+  border-radius: var(--radius-sm);
+  background: var(--surface-container-lowest, #fff);
+  font-size: 0.95rem;
+  text-align: center;
 }
 .bulk-empty {
   color: var(--on-surface-variant);

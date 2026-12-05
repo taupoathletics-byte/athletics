@@ -41,6 +41,8 @@ export interface ResultRow {
   value: number | null
   isTime: boolean
   note?: string
+  /** Finishing place at that measure night, when recorded (high-jump countback). */
+  place?: number | null
   record?: boolean
 }
 

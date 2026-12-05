@@ -51,6 +51,13 @@ export function showResult(event, raw) {
 }
 
 const nzDate = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-NZ', { weekday: 'long', day: 'numeric', month: 'long' });
+const ordinal = (n) => {
+  const value = Number(n);
+  if (!Number.isInteger(value) || value < 1) return '';
+  const mod100 = value % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${value}th`;
+  return `${value}${value % 10 === 1 ? 'st' : value % 10 === 2 ? 'nd' : value % 10 === 3 ? 'rd' : 'th'}`;
+};
 
 /**
  * Each family's lines for one night: { first, lines: [{ event, result, record,
@@ -68,7 +75,7 @@ export function familyResults(family, rows, date) {
       const earlier = mine.filter((x) => x.event === r.event && x.date && x.date < date).map((x) => markValue(x.event, x.result)).filter((x) => x != null);
       const best = earlier.length ? (UNIT[r.event] === 'time' ? Math.min(...earlier) : Math.max(...earlier)) : null;
       const pb = v != null && best != null && (UNIT[r.event] === 'time' ? v < best : v > best);
-      return { event: r.event, result: showResult(r.event, r.result), record: recordIds.has(`${r.event}|${r.name}`), pb };
+      return { event: r.event, result: showResult(r.event, r.result), place: r.place || null, record: recordIds.has(`${r.event}|${r.name}`), pb };
     });
     kids.push({ first: m.first, lines });
   }
@@ -87,7 +94,7 @@ export function compose(kids, family, date, siteUrl) {
     '',
     `Here are ${who}'s results from our measure night on ${when}.`,
     '',
-    ...kids.flatMap((k) => [`${k.first}`, ...k.lines.map((l) => `  ${l.event}: ${l.result}${tag(l)}`), '']),
+    ...kids.flatMap((k) => [`${k.first}`, ...k.lines.map((l) => `  ${l.event}: ${l.result}${l.place ? ` (${ordinal(l.place)})` : ''}${tag(l)}`), '']),
     `See every result so far: ${link}`,
     '',
     'Results are measured by our volunteers on the night. If something looks wrong, just reply and we’ll check it.',
@@ -104,7 +111,7 @@ export function compose(kids, family, date, siteUrl) {
 <p style="margin:0 0 16px">Kia ora,</p>
 <p style="margin:0 0 20px">Here are <strong>${esc(who)}</strong>&rsquo;s results from our measure night on ${esc(when)}.</p>
 ${kids.map((k) => `<h2 style="margin:0 0 8px;font-size:18px">${esc(k.first)}</h2>
-<table style="width:100%;border-collapse:collapse;margin:0 0 20px">${k.lines.map((l) => `<tr><td style="padding:6px 0;border-bottom:1px solid #eee">${esc(l.event)}</td><td style="padding:6px 0;border-bottom:1px solid #eee;text-align:right"><strong>${esc(l.result)}</strong>${badge(l)}</td></tr>`).join('')}</table>`).join('\n')}
+<table style="width:100%;border-collapse:collapse;margin:0 0 20px">${k.lines.map((l) => `<tr><td style="padding:6px 0;border-bottom:1px solid #eee">${esc(l.event)}</td><td style="padding:6px 0;border-bottom:1px solid #eee;text-align:right"><strong>${esc(l.result)}</strong>${l.place ? ` <span style="color:#44525e;font-size:13px">${esc(ordinal(l.place))}</span>` : ''}${badge(l)}</td></tr>`).join('')}</table>`).join('\n')}
 <p style="margin:0 0 24px"><a href="${esc(link)}" style="display:inline-block;background:#b04f49;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">See all results</a></p>
 <p style="margin:0 0 16px;font-size:14px">Results are measured by our volunteers on the night. If something looks wrong, just reply and we&rsquo;ll check it.</p>
 <p style="margin:0">Ngā mihi,<br>Taupō Athletics</p>
