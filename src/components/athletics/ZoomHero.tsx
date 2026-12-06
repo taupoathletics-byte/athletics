@@ -11,9 +11,9 @@ import { cn } from '@/lib/utils'
 import { EventFloater } from './EventIcon'
 import { THROW_SPAN } from './JavelinFlight'
 
-const VIDEO = '/media/promo-loop.mp4'
+const VIDEO = '/media/promo-loop-1440.mp4'
 /** Same cut, smaller encode: phones have ~1/3 the pixels to fill, so 720p looks identical there. */
-const VIDEO_MOBILE = '/media/promo-loop-720.mp4'
+const VIDEO_MOBILE = '/media/promo-loop-720-v2.mp4'
 const POSTER = '/media/promo-poster.jpg'
 /** The promo's music is mastered loud; 70% sits comfortably under speech on a phone. */
 const SOUND_VOLUME = 0.7
