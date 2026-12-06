@@ -221,7 +221,7 @@ export function templateFromInput(input) {
   }
 }
 
-async function loadTemplate() {
+export async function loadTemplate() {
   const db = await templateDbId()
   const r = await notion('POST', `/databases/${db}/query`, {
     filter: { property: 'Name', title: { equals: TEMPLATE_ROW } },
