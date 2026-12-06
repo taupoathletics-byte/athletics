@@ -187,6 +187,15 @@ Measure-night entry has an optional **Place** field. It is recorded on the
 Notion result and shown in My Results and the results email, so high-jump
 countback (same height, different place) can be recorded by hand.
 
+### Access-code emails
+
+**Admin → Access Codes → Email codes to families** can preview a named
+member's real email (name, code and My Results link) without sending. The
+subject, plain-text body and HTML body are editable in that panel; saving
+stores them in the Notion **Email templates** database. Use the placeholders
+`{{CHILD_NAMES}}`, `{{CODE}}`, `{{RESULTS_URL}}`, `{{REPLY_EMAIL}}`,
+`{{SITE_URL}}` and `{{YEAR}}`.
+
 Live results are stored in the Notion **Measure Night Results** database
 (`CLUB_RECORDS_DB_ID`; formerly called "Club Records"). The published club
 records remain a separate historical list in `src/data/clubRecords.ts` and

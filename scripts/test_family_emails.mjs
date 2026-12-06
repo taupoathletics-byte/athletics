@@ -38,8 +38,11 @@ const members = [
 ];
 
 let logDb = null;
+let templateDb = null;
 const logRows = [];
+const templateRows = [];
 const resendCalls = [];
+const asNotionRich = (arr) => (arr || []).map((t) => ({ plain_text: t.text?.content || '', text: t.text }));
 
 globalThis.fetch = async (url, opts = {}) => {
   const u = new URL(url);
@@ -51,17 +54,45 @@ globalThis.fetch = async (url, opts = {}) => {
     if (u.pathname === '/emails/batch') return json(200, { data: body.map((_, i) => ({ id: `re_${resendCalls.length}_${i}` })) });
     return json(200, { id: 're_single' });
   }
-  if (u.pathname === '/v1/search') return json(200, { results: logDb ? [{ id: logDb, title: txt('Access code emails') }] : [] });
+  if (u.pathname === '/v1/search') {
+    const query = body.query || '';
+    const results = [];
+    if (query === 'Access code emails' && logDb) results.push({ id: logDb, title: txt('Access code emails') });
+    if (query === 'Email templates' && templateDb) results.push({ id: templateDb, title: txt('Email templates') });
+    return json(200, { results });
+  }
   if (u.pathname === '/v1/databases' && method === 'POST') {
-    logDb = 'log-db';
-    return json(200, { id: logDb, parent: body.parent });
+    const title = body.title?.[0]?.text?.content || '';
+    if (title === 'Email templates') templateDb = 'tpl-db';
+    else logDb = 'log-db';
+    return json(200, { id: title === 'Email templates' ? templateDb : logDb, parent: body.parent });
   }
   const q = u.pathname.match(/^\/v1\/databases\/([^/]+)\/query$/);
-  if (q) return json(200, { results: norm(q[1]) === norm(MEMBERS_DB) ? members : logRows, has_more: false });
+  if (q) {
+    const db = norm(q[1]);
+    if (db === norm(MEMBERS_DB)) return json(200, { results: members, has_more: false });
+    if (templateDb && db === norm(templateDb)) {
+      const filterName = body.filter?.title?.equals;
+      const rows = filterName ? templateRows.filter((r) => r.properties.Name.title[0].plain_text === filterName) : templateRows;
+      return json(200, { results: rows, has_more: false });
+    }
+    return json(200, { results: logRows, has_more: false });
+  }
   if (u.pathname === '/v1/pages' && method === 'POST') {
+    if (body.parent?.database_id === templateDb) {
+      templateRows.push({ id: `tpl-${templateRows.length + 1}`, properties: { ...body.properties, Name: { title: [{ plain_text: body.properties.Name.title[0].text.content }] }, Subject: { rich_text: asNotionRich(body.properties.Subject.rich_text) }, Text: { rich_text: asNotionRich(body.properties.Text.rich_text) }, Html: { rich_text: asNotionRich(body.properties.Html.rich_text) } } });
+      return json(200, { id: templateRows[templateRows.length - 1].id });
+    }
     if (body.parent?.database_id !== logDb) return json(400, { message: 'wrote somewhere other than the log' });
     logRows.push({ properties: { Family: { title: body.properties.Family.title.map((t) => ({ plain_text: t.text.content })) } } });
     return json(200, { id: `log-${logRows.length}` });
+  }
+  const patch = u.pathname.match(/^\/v1\/pages\/(.+)$/);
+  if (patch && method === 'PATCH') {
+    const row = templateRows.find((r) => r.id === patch[1]);
+    if (!row) return json(404, { message: 'not found' });
+    row.properties = { ...row.properties, ...body.properties, Subject: { rich_text: asNotionRich(body.properties.Subject.rich_text) }, Text: { rich_text: asNotionRich(body.properties.Text.rich_text) }, Html: { rich_text: asNotionRich(body.properties.Html.rich_text) } };
+    return json(200, { id: row.id });
   }
   return json(404, { message: `unexpected ${method} ${u.pathname}` });
 };
@@ -114,6 +145,19 @@ process.env.EMAIL_FROM = 'Taupō Athletics <results@mail.example.org>';
 const pre = await call(mockReq('GET', '/api/familyemails', null, admin));
 check('preview: counts families and athletes', pre.code === 200 && pre.json.families === 3 && pre.json.children === 4 && pre.json.waiting === 3, pre.body);
 check('preview: no full address or real code leaves the server', !/parent\.apple@|berry@|cherry@|AAAA|BBBB|CCCC/i.test(pre.body), pre.body);
+
+// Preview a real member (admin only): real names, code and link, no send.
+const memberPreview = await post({ action: 'preview', name: 'Mia Apple' });
+check('member preview: real names and code', memberPreview.code === 200 && /Leo and Mia/.test(memberPreview.json.text) && /AAAA 2222/.test(memberPreview.json.text) && /my-results#code=AAAA2222/.test(memberPreview.json.html), memberPreview.body);
+check('member preview: did not send', resendCalls.length === 0);
+
+// Save a custom template and read it back.
+const saved = await post({ action: 'save-template', template: { subject: 'Hello {{CHILD_NAMES}}', text: '{{CHILD_NAMES}}\nCode {{CODE}}\n{{RESULTS_URL}}', html: '<p>{{CHILD_NAMES}} {{CODE}}</p><a href="{{RESULTS_URL}}">Results</a>' } });
+check('template save: accepted', saved.code === 200 && saved.json.template.subject === 'Hello {{CHILD_NAMES}}', saved.body);
+const afterSave = await call(mockReq('GET', '/api/familyemails', null, admin));
+check('template save: read back from Notion', afterSave.code === 200 && afterSave.json.template.subject === 'Hello {{CHILD_NAMES}}', afterSave.body);
+const rendered = await post({ action: 'preview', name: 'Mia Apple' });
+check('template save: preview uses the saved template', /Hello Leo and Mia/.test(rendered.json.subject) && /AAAA 2222/.test(rendered.json.text), rendered.body);
 
 // Test send
 const t = await post({ action: 'test', to: 'admin@example.org' });

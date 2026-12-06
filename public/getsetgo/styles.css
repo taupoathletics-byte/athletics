@@ -1554,6 +1554,49 @@ body {
 .codes-email__row label { display: grid; gap: 4px; font-size: 0.9rem; font-weight: 600; }
 .codes-email__row input { min-height: 40px; padding: 6px 10px; border: 1px solid var(--outline-variant); border-radius: 8px; font: inherit; max-width: 100%; }
 .codes-email__hint, .codes-email__status { font-size: 0.9rem; color: var(--on-surface-variant); }
+.codes-email__editor {
+  border: 1px solid var(--outline-variant, #dec0b6);
+  border-radius: var(--radius-lg, 12px);
+  padding: 12px 14px;
+  background: var(--surface-container-lowest, #fff);
+}
+.codes-email__editor > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.codes-email__editor h3 { margin: 0 0 4px; font-size: 1rem; }
+.codes-email__editor label {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.codes-email__editor input,
+.codes-email__editor textarea {
+  width: 100%;
+  border: 1px solid var(--outline-variant, #dec0b6);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  background: #fff;
+}
+.codes-email__editor textarea {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+.codes-email__preview iframe {
+  width: 100%;
+  height: 560px;
+  border: 1px solid var(--outline-variant, #dec0b6);
+  border-radius: 10px;
+  background: #fff;
+}
 .codes-summary {
   display: flex;
   flex-wrap: wrap;
