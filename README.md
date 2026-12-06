@@ -189,12 +189,9 @@ countback (same height, different place) can be recorded by hand.
 
 ### Access-code emails
 
-**Admin → Access Codes → Email codes to families** can preview a named
-member's real email (name, code and My Results link) without sending. The
-subject, plain-text body and HTML body are editable in that panel; saving
-stores them in the Notion **Email templates** database. Use the placeholders
-`{{CHILD_NAMES}}`, `{{CODE}}`, `{{RESULTS_URL}}`, `{{REPLY_EMAIL}}`,
-`{{SITE_URL}}` and `{{YEAR}}`.
+**Admin → Access Codes → Email codes to families** sends each family their
+access code and a My Results link. The email is built from the Notion Members
+database, so names, codes and addresses are not typed by hand.
 
 Live results are stored in the Notion **Measure Night Results** database
 (`CLUB_RECORDS_DB_ID`; formerly called "Club Records"). The published club

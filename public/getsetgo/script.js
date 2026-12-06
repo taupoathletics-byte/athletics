@@ -1545,93 +1545,16 @@ function renderCodesEmail(d) {
       <li><strong>${d.waiting}</strong> still to email</li>
     </ul>
     ${notes.length ? `<p class="codes-summary__warn"><span class="material-symbols-outlined">warning</span> ${esc(notes.join(' · '))}</p>` : ''}
-    ${!d.ready ? `<p class="codes-email__setup"><strong>Not set up yet.</strong> Verify the club's domain in Resend, then add <code>RESEND_API_KEY</code> and <code>EMAIL_FROM</code> (e.g. <code>Taupō Athletics &lt;secretary@taupoathletics.org.nz&gt;</code>) in Vercel and redeploy. Replies go to ${esc(d.replyTo)}.</p>` : `<p>From <strong>${esc(d.from)}</strong> · replies to <strong>${esc(d.replyTo)}</strong></p>`}
+    ${!d.ready ? `<p class="codes-email__setup"><strong>Not set up yet.</strong> Verify the club's domain in Resend, then add <code>RESEND_API_KEY</code> and <code>EMAIL_FROM</code> (e.g. <code>Taupo Athletics &lt;secretary@taupoathletics.org.nz&gt;</code>) in Vercel and redeploy.</p>` : ''}
     ${!d.logReady && d.ready ? '<p class="codes-summary__warn">⚠ Could not open the “Access code emails” log in Notion — sending will try to create it.</p>' : ''}
-    ${!d.templateReady ? `<p class="codes-summary__warn"><span class="material-symbols-outlined">warning</span> The saved email template could not be opened in Notion${d.templateError ? `: ${esc(d.templateError)}` : ''}. The default template is shown; saving may fail.</p>` : ''}
 
-    <section class="codes-email__editor">
-      <h3>Preview a real member</h3>
-      <p>Type a member's full name to render the email with their real Notion name, family code and results link. Nothing is sent.</p>
-      <div class="codes-email__row">
-        <label>Member name <input type="text" id="codes-preview-name" placeholder="e.g. Ruby Carlson"></label>
-        <button type="button" class="btn btn-ghost" id="codes-preview-go"><span class="material-symbols-outlined">visibility</span> Preview email</button>
-      </div>
-      <p id="codes-preview-status" class="codes-email__status" role="status"></p>
-      <div id="codes-preview-wrap" class="codes-email__preview" hidden>
-        <iframe id="codes-preview-frame" sandbox="" title="Email preview"></iframe>
-        <details class="codes-email__sample"><summary>Plain-text version</summary><pre id="codes-preview-text"></pre></details>
-      </div>
-    </section>
-
-    <details class="codes-email__editor">
-      <summary><span class="material-symbols-outlined">edit</span> Edit the email template</summary>
-      <p class="codes-email__hint">Use these placeholders: <code>{{CHILD_NAMES}}</code>, <code>{{CODE}}</code>, <code>{{RESULTS_URL}}</code>, <code>{{REPLY_EMAIL}}</code>, <code>{{SITE_URL}}</code>, <code>{{YEAR}}</code>. The saved template is used for tests and the real send.</p>
-      <label>Subject <input type="text" id="codes-tpl-subject" value="${esc(tpl.subject)}"></label>
-      <label>Plain-text version <textarea id="codes-tpl-text" rows="9">${esc(tpl.text)}</textarea></label>
-      <label>HTML version <textarea id="codes-tpl-html" rows="12">${esc(tpl.html)}</textarea></label>
-      <div class="codes-email__row">
-        <button type="button" class="btn btn-primary" id="codes-tpl-save">Save template</button>
-        <button type="button" class="btn btn-ghost" id="codes-tpl-reset">Reset to default</button>
-      </div>
-      <p id="codes-tpl-status" class="codes-email__status" role="status"></p>
-    </details>
-
-    ${d.sample ? `<details class="codes-email__sample"><summary>Server sample (masked family: ${esc(d.sample.to)})</summary><p><strong>${esc(d.sample.subject)}</strong></p><pre>${esc(d.sample.text)}</pre></details>` : ''}
-    <div class="codes-email__row">
-      <label>Send a test to <input type="email" id="codes-email-test-to" placeholder="you@example.com" autocomplete="email"></label>
-      <button type="button" class="btn btn-ghost" id="codes-email-test" ${d.ready ? '' : 'disabled'}><span class="material-symbols-outlined">send</span> Send test</button>
-    </div>
     <div class="codes-email__row">
       <label>How many families now <input type="number" id="codes-email-max" min="1" max="${d.waiting}" value="${Math.min(d.waiting, 100)}"></label>
       <button type="button" class="btn btn-primary" id="codes-email-send" ${d.ready && d.waiting ? '' : 'disabled'}><span class="material-symbols-outlined">forward_to_inbox</span> Send to families</button>
     </div>
     <p class="codes-email__hint">Resend's free plan sends up to 100 emails a day — send the rest tomorrow; families already emailed are skipped.</p>
     <p id="codes-email-status" class="codes-email__status" role="status"></p>`;
-  $('#codes-email-test').addEventListener('click', sendCodesTest);
   $('#codes-email-send').addEventListener('click', () => sendCodesToFamilies(d.waiting));
-  $('#codes-preview-go').addEventListener('click', previewFamilyEmail);
-  $('#codes-tpl-save').addEventListener('click', saveEmailTemplate);
-  $('#codes-tpl-reset').addEventListener('click', () => {
-    $('#codes-tpl-subject').value = defaults.subject;
-    $('#codes-tpl-text').value = defaults.text;
-    $('#codes-tpl-html').value = defaults.html;
-    $('#codes-tpl-status').textContent = 'Default template loaded. Press Save template to use it.';
-  });
-}
-
-function emailTemplateFromForm() {
-  return {
-    subject: $('#codes-tpl-subject').value,
-    text: $('#codes-tpl-text').value,
-    html: $('#codes-tpl-html').value,
-  };
-}
-
-async function previewFamilyEmail() {
-  const name = $('#codes-preview-name').value.trim();
-  const status = $('#codes-preview-status');
-  if (!name) { status.textContent = 'Type the member name first.'; return; }
-  status.textContent = 'Building preview.';
-  try {
-    const d = await postFamilyEmails({ action: 'preview', name, template: emailTemplateFromForm() });
-    setFrameHtml($('#codes-preview-frame'), d.html);
-    $('#codes-preview-text').textContent = d.text;
-    $('#codes-preview-wrap').hidden = false;
-    status.textContent = `Preview for ${d.children.join(' and ')} - ${d.to}. Nothing has been sent.`;
-  } catch (e) {
-    status.textContent = `? ${e.message}`;
-  }
-}
-
-async function saveEmailTemplate() {
-  const status = $('#codes-tpl-status');
-  status.textContent = 'Saving.';
-  try {
-    await postFamilyEmails({ action: 'save-template', template: emailTemplateFromForm() });
-    status.textContent = 'Saved. Tests and the real send will use this version.';
-  } catch (e) {
-    status.textContent = `? ${e.message}`;
-  }
 }
 
 async function postFamilyEmails(body) {
@@ -1639,19 +1562,6 @@ async function postFamilyEmails(body) {
   const d = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(d.error || 'Sending failed.');
   return d;
-}
-
-async function sendCodesTest() {
-  const to = $('#codes-email-test-to').value.trim();
-  const status = $('#codes-email-status');
-  if (!to) { status.textContent = 'Enter an address for the test.'; return; }
-  status.textContent = 'Sending test…';
-  try {
-    await postFamilyEmails({ action: 'test', to });
-    status.textContent = `Test sent to ${to} (with a made-up code). Check it looks right before sending to families.`;
-  } catch (e) {
-    status.textContent = `⚠ ${e.message}`;
-  }
 }
 
 async function sendCodesToFamilies(waiting) {
@@ -2350,7 +2260,7 @@ function renderResultsMail(d) {
       <li><strong>${d.waiting}</strong> still to email</li>
       ${d.records ? `<li><strong>${d.records}</strong> new club record${d.records === 1 ? '' : 's'}</li>` : ''}
     </ul>
-    ${!d.ready ? '<p class="codes-email__setup"><strong>Email is not set up yet.</strong> Add <code>RESEND_API_KEY</code> and <code>EMAIL_FROM</code> in Vercel, then redeploy.</p>' : ''}
+    ${!d.ready ? `<p class="codes-email__setup"><strong>Not set up yet.</strong> Verify the club's domain in Resend, then add <code>RESEND_API_KEY</code> and <code>EMAIL_FROM</code> (e.g. <code>Taupo Athletics &lt;secretary@taupoathletics.org.nz&gt;</code>) in Vercel and redeploy.</p>` : ''}
     ${d.sample ? `<details class="codes-email__sample"><summary>Preview the email (sample family: ${esc(d.sample.to)})</summary><p><strong>${esc(d.sample.subject)}</strong></p><pre>${esc(d.sample.text)}</pre></details>` : ''}
     <div class="codes-email__row">
       <label>Send a test to <input type="email" id="results-test-to" placeholder="you@example.com" autocomplete="email"></label>
