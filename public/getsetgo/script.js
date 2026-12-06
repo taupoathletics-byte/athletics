@@ -1614,7 +1614,7 @@ async function previewFamilyEmail() {
   status.textContent = 'Building preview.';
   try {
     const d = await postFamilyEmails({ action: 'preview', name, template: emailTemplateFromForm() });
-    $('#codes-preview-frame').srcdoc = d.html;
+    setFrameHtml($('#codes-preview-frame'), d.html);
     $('#codes-preview-text').textContent = d.text;
     $('#codes-preview-wrap').hidden = false;
     status.textContent = `Preview for ${d.children.join(' and ')} - ${d.to}. Nothing has been sent.`;
@@ -2488,12 +2488,23 @@ function renderMailFormatHint() {
     : 'Sent in the club layout with the club footer. Replies come back to the club inbox.';
 }
 
+/* Use a blob URL rather than srcdoc: the site's CSP allows frame-src blob:. */
+function setFrameHtml(frame, html) {
+  if (frame.dataset.previewUrl) {
+    URL.revokeObjectURL(frame.dataset.previewUrl);
+    delete frame.dataset.previewUrl;
+  }
+  const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  frame.dataset.previewUrl = url;
+  frame.src = url;
+}
+
 /* The preview is a sandboxed frame: pasted HTML can't run scripts or reach the portal. */
 function renderMailPreview() {
   const body = mail.format === 'html'
     ? mail.body
     : `<div style="font-family:Arial,Helvetica,sans-serif;color:#0e2a47;max-width:600px;margin:16px auto;padding:0 16px">${mail.body.trim().split(/\n{2,}/).map((p) => `<p style="line-height:1.5">${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
-  $('#mail-preview').srcdoc = body || '<p style="font-family:sans-serif;color:#888">Nothing to preview yet.</p>';
+  setFrameHtml($('#mail-preview'), body || '<p style="font-family:sans-serif;color:#888">Nothing to preview yet.</p>');
 }
 
 async function loadMailMembers() {
