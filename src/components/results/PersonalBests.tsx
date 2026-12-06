@@ -41,7 +41,7 @@ export function PersonalBests({ member, pbs, showRecords }: PersonalBestsProps) 
               const recordGrade = pb.best.grade || member.grade
               const record = showRecords ? clubRecordFor(pb.event, recordGrade, member.gender) : ''
               return (
-                <li key={pb.event} className="rounded-xl bg-white px-3.5 py-3 shadow-soft-sm">
+                <li key={pb.event} className="rounded-xl bg-cream px-3.5 py-3 ring-1 ring-ink/10">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <span className="font-semibold text-on-surface">{pb.event}</span>
                     <span className="font-display text-xl font-extrabold tabular-nums text-on-surface">
@@ -62,7 +62,7 @@ export function PersonalBests({ member, pbs, showRecords }: PersonalBestsProps) 
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs text-on-surface-variant">{improvementCopy(pb)}</p>
+                  {!pb.firstResult && <p className="mt-1 text-xs text-on-surface-variant">{improvementCopy(pb)}</p>}
                   {record && (
                     <p className="mt-1 text-xs text-on-surface-variant">
                       Grade {recordGrade || '?'} club record: <span className="font-semibold tabular-nums">{record}</span>
