@@ -3,11 +3,11 @@
   Taupo Athletics - access-code email template.
 
   Replace these before sending:
-    {{CHILD_NAMES}}  e.g. Leo and Mia, or Leo
     {{CODE}}         e.g. ABCD 2345
     {{RESULTS_URL}}  e.g. https://www.taupoathletics.org.nz/my-results#code=ABCD2345
     {{REPLY_EMAIL}}  e.g. secretary@taupoathletics.org.nz
     {{YEAR}}         e.g. 2026
+    {{SITE_URL}}     e.g. https://www.taupoathletics.org.nz
 
   This is a table-based HTML email with inline styles so it behaves in Gmail,
   Apple Mail and Outlook. Keep the logo URL absolute.
@@ -34,7 +34,7 @@
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
                     <td width="54" valign="middle">
-                      <img src="https://www.taupoathletics.org.nz/logo.jpg" width="46" height="46" alt="Taupo Athletics Club" style="display:block;border-radius:50%;background:#F6F3EC;">
+                      <img src="{{SITE_URL}}/logo.jpg" width="46" height="46" alt="Taupo Athletics Club" style="display:block;border-radius:50%;background:#F6F3EC;">
                     </td>
                     <td valign="middle" style="padding-left:12px;">
                       <div style="font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:25px;line-height:1;font-weight:900;letter-spacing:0.04em;text-transform:uppercase;color:#F6F3EC;">
@@ -63,7 +63,13 @@
                   Kia ora,
                 </p>
                 <p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">
-                  You can now see <strong>{{CHILD_NAMES}}</strong>&rsquo;s club-night results on the Taupo Athletics website.
+                  You can now view your child's results after a measure night.
+                </p>
+                <p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">
+                  To see your child&rsquo;s results, open the link below and enter your family access code.
+                </p>
+                <p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">
+                  <a href="{{RESULTS_URL}}" style="color:#4a6f8f;font-weight:700;text-decoration:underline;">www.taupoathletics.org.nz/my-results</a>
                 </p>
               </td>
             </tr>
@@ -93,7 +99,7 @@
                   <tr>
                     <td align="center" style="background:#b04f49;border-radius:999px;">
                       <a href="{{RESULTS_URL}}" style="display:inline-block;padding:14px 28px;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:18px;line-height:1;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#ffffff;">
-                        View our results
+                        View results
                       </a>
                     </td>
                   </tr>
@@ -105,7 +111,7 @@
             <tr>
               <td style="padding:24px 28px 0;">
                 <p style="margin:0 0 12px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#44525e;">
-                  The code is the same for every child in your family. Please keep it to your family &mdash; anyone with it can see your family&rsquo;s results.
+                  The code is the same for every child in your family and will not change throughout the season, so use it at any time.
                 </p>
                 <p style="margin:0 0 12px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#44525e;">
                   If anything looks wrong or doesn&rsquo;t work, reply to this email or contact
@@ -113,7 +119,7 @@
                 </p>
                 <p style="margin:0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#44525e;">
                   Ngā mihi,<br>
-                  <strong style="color:#0c2033;">Taupo Athletics</strong>
+                  <strong style="color:#0c2033;">Taupō Athletics</strong>
                 </p>
               </td>
             </tr>
@@ -124,8 +130,6 @@
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e6dfd2;">
                   <tr>
                     <td style="padding-top:16px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#7c8b99;text-align:center;">
-                      Taupo Athletics Club &middot; Owen Delany Park, Taupō<br>
-                      Club nights: Thursdays from 5:30pm<br>
                       <span style="color:#b04f49;">&copy; {{YEAR}} Taupo Athletics Club</span>
                     </td>
                   </tr>

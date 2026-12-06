@@ -90,17 +90,21 @@ export function defaultTemplate() {
     text: [
       'Kia ora,',
       '',
-      "You can now see {{CHILD_NAMES}}'s club night results on the Taupo Athletics website.",
+      "You can now view your child's results after a measure night.",
       '',
-      'Your family access code: {{CODE}}',
-      'Open your results: {{RESULTS_URL}}',
+      'To see your child’s results, open this link and enter your family access code:',
+      '{{RESULTS_URL}}',
       '',
-      "The code is the same for every child in your family. Please keep it to your family - anyone with it can see your family's results.",
+      'Family access code: {{CODE}}',
       '',
-      "If anything looks wrong or doesn't work, just reply to this email ({{REPLY_EMAIL}}) and we'll sort it out.",
+      'The code is the same for every child in your family and will not change throughout the season, so use it at any time.',
       '',
-      'Nga mihi,',
-      'Taupo Athletics',
+      'If anything looks wrong or doesn’t work, reply to this email or contact {{REPLY_EMAIL}}.',
+      '',
+      'Ngā mihi,',
+      'Taupō Athletics',
+      '',
+      '© {{YEAR}} Taupo Athletics Club',
     ].join('\n'),
     html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your Taupo Athletics access code</title></head>
 <body style="margin:0;padding:0;background:#F6F3EC;">
@@ -119,20 +123,22 @@ export function defaultTemplate() {
 <div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#b04f49;">Athletes &amp; families</div>
 <h1 style="margin:8px 0 0;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:42px;line-height:0.95;font-weight:900;letter-spacing:0.01em;text-transform:uppercase;color:#0c2033;">Your access code</h1>
 <p style="margin:18px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">Kia ora,</p>
-<p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">You can now see <strong>{{CHILD_NAMES}}</strong>&rsquo;s club-night results on the Taupo Athletics website.</p>
+<p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">You can now view your child's results after a measure night.</p>
+<p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">To see your child&rsquo;s results, open the link below and enter your family access code.</p>
+<p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;"><a href="{{RESULTS_URL}}" style="color:#4a6f8f;font-weight:700;text-decoration:underline;">www.taupoathletics.org.nz/my-results</a></p>
 </td></tr>
 <tr><td style="padding:22px 28px 0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f2f6f9;border:1px solid #d3dde6;border-radius:14px;"><tr><td align="center" style="padding:20px 18px;">
 <div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#44525e;">Family access code</div>
 <div style="margin-top:8px;font-family:'Courier New',Courier,monospace;font-size:32px;line-height:1.2;font-weight:700;letter-spacing:0.16em;color:#0c2033;white-space:nowrap;">{{CODE}}</div>
 </td></tr></table></td></tr>
-<tr><td align="center" style="padding:22px 28px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="background:#b04f49;border-radius:999px;"><a href="{{RESULTS_URL}}" style="display:inline-block;padding:14px 28px;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:18px;line-height:1;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#ffffff;">View our results</a></td></tr></table></td></tr>
+<tr><td align="center" style="padding:22px 28px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="background:#b04f49;border-radius:999px;"><a href="{{RESULTS_URL}}" style="display:inline-block;padding:14px 28px;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:18px;line-height:1;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#ffffff;">View results</a></td></tr></table></td></tr>
 <tr><td style="padding:24px 28px 0;">
-<p style="margin:0 0 12px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#44525e;">The code is the same for every child in your family. Please keep it to your family &mdash; anyone with it can see your family&rsquo;s results.</p>
+<p style="margin:0 0 12px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#44525e;">The code is the same for every child in your family and will not change throughout the season, so use it at any time.</p>
 <p style="margin:0 0 12px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#44525e;">If anything looks wrong or doesn&rsquo;t work, reply to this email or contact <a href="mailto:{{REPLY_EMAIL}}" style="color:#4a6f8f;font-weight:700;text-decoration:underline;">{{REPLY_EMAIL}}</a>.</p>
-<p style="margin:0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#44525e;">Ngā mihi,<br><strong style="color:#0c2033;">Taupo Athletics</strong></p>
+<p style="margin:0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#44525e;">Ngā mihi,<br><strong style="color:#0c2033;">Taupō Athletics</strong></p>
 </td></tr>
-<tr><td style="padding:28px 28px 26px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e6dfd2;"><tr><td style="padding-top:16px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#7c8b99;text-align:center;">Taupo Athletics Club &middot; Owen Delany Park, Taupō<br>Club nights: Thursdays from 5:30pm<br><span style="color:#b04f49;">&copy; {{YEAR}} Taupo Athletics Club</span></td></tr></table></td></tr>
+<tr><td style="padding:28px 28px 26px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e6dfd2;"><tr><td style="padding-top:16px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#7c8b99;text-align:center;"><span style="color:#b04f49;">&copy; {{YEAR}} Taupo Athletics Club</span></td></tr></table></td></tr>
 </table></td></tr></table>
 </body></html>`,
   }

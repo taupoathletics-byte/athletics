@@ -148,7 +148,7 @@ check('preview: no full address or real code leaves the server', !/parent\.apple
 
 // Preview a real member (admin only): real names, code and link, no send.
 const memberPreview = await post({ action: 'preview', name: 'Mia Apple' });
-check('member preview: real names and code', memberPreview.code === 200 && /Leo and Mia/.test(memberPreview.json.text) && /AAAA 2222/.test(memberPreview.json.text) && /my-results#code=AAAA2222/.test(memberPreview.json.html), memberPreview.body);
+check('member preview: real family and code', memberPreview.code === 200 && memberPreview.json.children.join() === 'Leo,Mia' && /AAAA 2222/.test(memberPreview.json.text) && /my-results#code=AAAA2222/.test(memberPreview.json.html), memberPreview.body);
 check('member preview: did not send', resendCalls.length === 0);
 
 // Save a custom template and read it back.
@@ -175,7 +175,7 @@ check('send: uses the batch endpoint with an idempotency key', batch1.path === '
 const second = await post({ action: 'send', max: 50 });
 const batch2 = resendCalls.at(-1);
 const appleMail = [...batch1.body, ...batch2.body].find((m) => m.to[0] === 'parent.apple@example.com');
-check('send: the family email lists every child and their one code', appleMail && /Leo and Mia/.test(appleMail.text) && /AAAA 2222/.test(appleMail.text));
+check('send: the family email carries their one code', appleMail && /AAAA 2222/.test(appleMail.text));
 check('send: link opens My Results with the code after "#"', /https:\/\/club\.example\/my-results#code=AAAA2222/.test(appleMail.html));
 check('send: replies go to the club address', appleMail.reply_to === 'secretary@taupoathletics.org.nz');
 check('send: log created under the Athletics page, no addresses stored', logDb && logRows.length === 3 && !logRows.some((r) => /@/.test(r.properties.Family.title[0].plain_text)));
