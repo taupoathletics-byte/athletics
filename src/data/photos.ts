@@ -169,4 +169,4 @@ export function singleFrame(list: Photo[] = photos): Photo[] {
 }
 
 export const consentNote =
-  'Photos are used with the club’s photo consent. Email taupoathletics@gmail.com to request a photo be removed.'
+  'Photos are used with the club’s photo consent. Email secretary@taupoathletics.org.nz to request a photo be removed.'

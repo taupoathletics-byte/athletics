@@ -22,7 +22,7 @@ export const venue = {
     'Park opposite the netball courts and walk straight down onto the athletics field — it’s quicker than walking around from the main Owen Delany carpark.',
 }
 
-export const contactEmail = 'taupoathletics@gmail.com'
+export const contactEmail = 'secretary@taupoathletics.org.nz'
 export const secretaryEmail = 'secretary@taupoathletics.org.nz'
 
 export const legal = {

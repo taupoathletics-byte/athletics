@@ -41,7 +41,7 @@ That writes AVIF, WebP and JPG at 480/960/1600 into `public/photos`, strips
 EXIF/GPS, and crops any baked-in caption band off the bottom of an image.
 
 **Photos are used with the club's photo consent. Email
-taupoathletics@gmail.com to request a photo be removed.** No child is named in
+secretary@taupoathletics.org.nz to request a photo be removed.** No child is named in
 any alt text or caption on the site.
 
 ## Fonts

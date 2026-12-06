@@ -44,7 +44,7 @@ async function authedFetch(url, options) {
 }
 
 /** The admin account's email. Not a secret — it is the club's public address. */
-const CLUB_ADMIN_EMAIL = 'taupoathletics@gmail.com';
+const CLUB_ADMIN_EMAIL = 'secretary@taupoathletics.org.nz';
 
 /**
  * Exchange the admin password for a signed session cookie.
@@ -824,7 +824,7 @@ function renderLogin() {
           <label for="email">Email Address</label>
           <div class="input-wrap">
             <span class="material-symbols-outlined">mail</span>
-            <input id="email" type="email" value="taupoathletics@gmail.com" required>
+            <input id="email" type="email" value="secretary@taupoathletics.org.nz" required>
           </div>
         </div>
         <div class="field">
