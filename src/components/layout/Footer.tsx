@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Mail, MapPin, Clock, Facebook } from 'lucide-react'
 import { Marquee, Sticker } from '@/components/athletics/motion'
 import { ShotPut } from '@/components/athletics/icons'
-import { clubName, contactEmail, secretaryEmail, legal, venue, links, navItems } from '@/data/site'
+import { clubName, contactEmail, legal, venue, links, navItems } from '@/data/site'
 import { policyLinks } from '@/data/policies'
 import { registration } from '@/data/fees'
 import { sponsors } from '@/data/sponsors'
@@ -68,12 +68,6 @@ export function Footer() {
               </a>
             </li>
             <li className="flex items-center gap-2 py-1">
-              <Mail className="h-4 w-4 shrink-0 text-signal-light" aria-hidden />
-              <a className={item} href={`mailto:${secretaryEmail}`}>
-                {secretaryEmail}
-              </a>
-            </li>
-            <li className="flex items-center gap-2 py-1">
               <MapPin className="h-4 w-4 shrink-0 text-signal-light" aria-hidden /> {venue.name}, {venue.address}
             </li>
             <li className="flex items-center gap-2 py-1">
@@ -107,9 +101,7 @@ export function Footer() {
 
       <div className="border-t border-cream/10">
         <div className="container-page py-4 text-center text-sm text-cream/55">
-          <p>
-            © {new Date().getFullYear()} {legal.name} · {legal.societyNumber} · {legal.taxExempt}
-          </p>
+          <p>© {new Date().getFullYear()} {legal.name}</p>
         </div>
       </div>
 

@@ -93,5 +93,5 @@ export const seasonDates = {
   ],
 }
 
-export const recordsPdf = '/club-records-2025.pdf'
+export const recordsPdf = '/club-records-2026.pdf'
 export const awbopCalendarUrl = 'https://athleticswaikatobayofplenty.org.nz/competition/events/'
