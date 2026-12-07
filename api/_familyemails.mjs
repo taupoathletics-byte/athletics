@@ -92,7 +92,7 @@ export function defaultTemplate() {
       '',
       "You can now view your child's results after a measure night.",
       '',
-      'To see your child’s results, open this link and enter your family access code:',
+      'To see your child’s results, use the link below and enter your family access code:',
       '{{RESULTS_URL}}',
       '',
       'Family access code: {{CODE}}',
@@ -124,8 +124,7 @@ export function defaultTemplate() {
 <h1 style="margin:8px 0 0;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:42px;line-height:0.95;font-weight:900;letter-spacing:0.01em;text-transform:uppercase;color:#0c2033;">Your access code</h1>
 <p style="margin:18px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">Kia ora,</p>
 <p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">You can now view your child's results after a measure night.</p>
-<p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">To see your child&rsquo;s results, open the link below and enter your family access code.</p>
-<p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;"><a href="{{RESULTS_URL}}" style="color:#4a6f8f;font-weight:700;text-decoration:underline;">www.taupoathletics.org.nz/my-results</a></p>
+<p style="margin:10px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#1d1b17;">To see your child&rsquo;s results, use the button below and enter your family access code.</p>
 </td></tr>
 <tr><td style="padding:22px 28px 0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f2f6f9;border:1px solid #d3dde6;border-radius:14px;"><tr><td align="center" style="padding:20px 18px;">
