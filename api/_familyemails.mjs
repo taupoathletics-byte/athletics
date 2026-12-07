@@ -86,7 +86,7 @@ function namesList(names) {
  */
 export function defaultTemplate() {
   return {
-    subject: 'Your Taupo Athletics family access code',
+    subject: 'Your Taupō Athletics family access code',
     text: [
       'Kia ora,',
       '',

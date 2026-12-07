@@ -1545,7 +1545,7 @@ function renderCodesEmail(d) {
       <li><strong>${d.waiting}</strong> still to email</li>
     </ul>
     ${notes.length ? `<p class="codes-summary__warn"><span class="material-symbols-outlined">warning</span> ${esc(notes.join(' · '))}</p>` : ''}
-    ${!d.ready ? `<p class="codes-email__setup"><strong>Not set up yet.</strong> Verify the club's domain in Resend, then add <code>RESEND_API_KEY</code> and <code>EMAIL_FROM</code> (e.g. <code>Taupo Athletics &lt;secretary@taupoathletics.org.nz&gt;</code>) in Vercel and redeploy.</p>` : ''}
+    ${!d.ready ? `<p class="codes-email__setup"><strong>Not set up yet.</strong> Verify the club's domain in Resend, then add <code>RESEND_API_KEY</code> and <code>EMAIL_FROM</code> (e.g. <code>Taupō Athletics &lt;secretary@taupoathletics.org.nz&gt;</code>) in Vercel and redeploy.</p>` : ''}
     ${!d.logReady && d.ready ? '<p class="codes-summary__warn">⚠ Could not open the “Access code emails” log in Notion — sending will try to create it.</p>' : ''}
 
     <div class="codes-email__row">
@@ -2260,7 +2260,7 @@ function renderResultsMail(d) {
       <li><strong>${d.waiting}</strong> still to email</li>
       ${d.records ? `<li><strong>${d.records}</strong> new club record${d.records === 1 ? '' : 's'}</li>` : ''}
     </ul>
-    ${!d.ready ? `<p class="codes-email__setup"><strong>Not set up yet.</strong> Verify the club's domain in Resend, then add <code>RESEND_API_KEY</code> and <code>EMAIL_FROM</code> (e.g. <code>Taupo Athletics &lt;secretary@taupoathletics.org.nz&gt;</code>) in Vercel and redeploy.</p>` : ''}
+    ${!d.ready ? `<p class="codes-email__setup"><strong>Not set up yet.</strong> Verify the club's domain in Resend, then add <code>RESEND_API_KEY</code> and <code>EMAIL_FROM</code> (e.g. <code>Taupō Athletics &lt;secretary@taupoathletics.org.nz&gt;</code>) in Vercel and redeploy.</p>` : ''}
     ${d.sample ? `<details class="codes-email__sample"><summary>Preview the email (sample family: ${esc(d.sample.to)})</summary><p><strong>${esc(d.sample.subject)}</strong></p><pre>${esc(d.sample.text)}</pre></details>` : ''}
     <div class="codes-email__row">
       <label>Send a test to <input type="email" id="results-test-to" placeholder="you@example.com" autocomplete="email"></label>
