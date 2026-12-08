@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { MailX } from 'lucide-react'
 import { PageHero } from '@/components/PageHero'
 import { Button } from '@/components/ui/button'
@@ -10,7 +11,7 @@ import { contactEmail } from '@/data/site'
  * happens until they press the button (email scanners open links on their own).
  */
 export default function Unsubscribe() {
-  const params = new URLSearchParams(window.location.search)
+  const [params] = useSearchParams()
   const e = params.get('e') || ''
   const t = params.get('t') || ''
   const [state, setState] = useState<'idle' | 'busy' | 'out' | 'in' | 'error'>('idle')

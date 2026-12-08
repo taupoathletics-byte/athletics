@@ -128,6 +128,14 @@ These are marked `TODO confirm` in the code and should not be guessed:
    summarises the club's published position. Replace `src/data/policies.ts`
    with the committee's approved text when it is supplied.
 
+## Search and sharing
+
+`src/seo.ts` is the single source for each page's title, description, canonical
+URL and schema.org JSON-LD. `npm run build` prerenders every route to real HTML
+and writes `sitemap.xml` and `robots.txt`; `src/components/Seo.tsx` keeps the
+head tags correct when navigating inside the app. The canonical domain is
+`https://taupoathletics.org.nz`, and `www` redirects to it.
+
 ## API and admin
 
 `api/` holds the Vercel serverless functions. `api/_guard.mjs` protects every

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
     "pull:lessons": "node scripts/notion_pull_lessons.mjs",
     "build:sessions": "node scripts/build_sessions.mjs",
     "preview": "vite preview",
