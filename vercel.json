@@ -51,5 +51,13 @@
       "has": [{ "type": "host", "value": "(?<project>.*)\\.vercel\\.app" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.taupoathletics.org.nz" }],
+      "destination": "https://taupoathletics.org.nz/$1",
+      "permanent": true
+    }
   ]
 }
