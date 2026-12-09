@@ -1,9 +1,6 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/admin/attendance", "destination": "/admin/index.html" }
-  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -56,6 +53,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/admin/attendance",
+      "destination": "/admin?view=attendance",
+      "permanent": false
+    },
     {
       "source": "/getsetgo",
       "destination": "/admin",
