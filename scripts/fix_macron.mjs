@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const roots = ['src', 'index.html', 'public/getsetgo/index.html', 'public/getsetgo/script.js'];
+const roots = ['src', 'index.html', 'public/admin/index.html', 'public/admin/script.js'];
 
 const files = [];
 function walk(dir) {
@@ -16,7 +16,7 @@ function walk(dir) {
   }
 }
 walk('src');
-files.push('index.html', 'public/getsetgo/index.html', 'public/getsetgo/script.js');
+files.push('index.html', 'public/admin/index.html', 'public/admin/script.js');
 
 let fixed = 0;
 for (const f of files) {

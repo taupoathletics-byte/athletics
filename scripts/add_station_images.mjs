@@ -4,7 +4,7 @@
 //   npm run add:images -- ~/Downloads/thumbnails
 //
 // Each image is cropped to 16:9, resized to 960×540 and saved as a JPEG in
-// public/getsetgo/stations/, named after the activity:
+// public/admin/stations/, named after the activity:
 //
 //   01_dead_ants.png          -> dead-ants.jpg
 //   07_move_and_exchange.png  -> move-and-exchange.jpg
@@ -27,7 +27,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const outDir = join(here, '..', 'public', 'getsetgo', 'stations');
+const outDir = join(here, '..', 'public', 'admin', 'stations');
 const { images } = JSON.parse(readFileSync(join(here, 'data', 'station-cards.json'), 'utf8'));
 const wanted = new Map(Object.entries(images).map(([activity, img]) => [basename(img.src, '.jpg'), activity]));
 
@@ -81,7 +81,7 @@ for (const file of files) {
   const out = join(outDir, `${name}.jpg`);
   const info = await sharp(file).rotate().resize(960, 540, { fit: 'cover', position: 'centre' })
     .jpeg({ quality: 82, progressive: true, mozjpeg: true }).toFile(out);
-  console.log(`added ${basename(file)} -> public/getsetgo/stations/${name}.jpg (${wanted.get(name)}, ${Math.round(info.size / 1024)} KB)`);
+  console.log(`added ${basename(file)} -> public/admin/stations/${name}.jpg (${wanted.get(name)}, ${Math.round(info.size / 1024)} KB)`);
   added++;
 }
 console.log(`\n${added} image(s) added. Rebuilding the station cards…\n`);

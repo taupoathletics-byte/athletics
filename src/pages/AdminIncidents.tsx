@@ -374,7 +374,7 @@ export default function AdminIncidents() {
             club&rsquo;s Notion registers so the committee can follow up.
           </p>
         </div>
-        <a href="/getsetgo/?view=admin" className={buttonVariants({ variant: 'outline' })}>
+        <a href="/admin?view=admin" className={buttonVariants({ variant: 'outline' })}>
           Back to the admin portal
         </a>
       </div>

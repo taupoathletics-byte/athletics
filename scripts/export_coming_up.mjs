@@ -76,7 +76,7 @@ ${rows}
 </tbody>
 </table>
 <footer>
-Each series runs two weeks with the same four rotations (a fresh same-gear game is the backup if they get restless). Every night ends with a warm-down: sprints in age groups — 3–4yrs 15m, 5yrs 20m, 6yrs 25–30m, two runs each. Full station detail + equipment: taupoathletics.vercel.app/getsetgo
+Each series runs two weeks with the same four rotations (a fresh same-gear game is the backup if they get restless). Every night ends with a warm-down: sprints in age groups — 3–4yrs 15m, 5yrs 20m, 6yrs 25–30m, two runs each. Full station detail + equipment: taupoathletics.org.nz/admin
 </footer>
 </body></html>`;
 

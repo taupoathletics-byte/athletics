@@ -12,7 +12,7 @@ Notion  ──pull:lessons──▶  scripts/data/lessons.json  ──build:sess
 ```bash
 NOTION_TOKEN=... npm run pull:lessons    # scripts/notion_pull_lessons.mjs  (READ-ONLY)
 npm run build:sessions                   # scripts/build_sessions.mjs
-npm run dev                              # portal at /getsetgo/
+npm run dev                              # portal at /admin
 ```
 
 | Script | What it does |

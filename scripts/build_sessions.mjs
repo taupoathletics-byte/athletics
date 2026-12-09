@@ -7,7 +7,7 @@
 //
 // The output is a module (not JSON) living in api/_data/ so the run sheets are
 // only ever served through the gated /api/sessions endpoint — they were once a
-// static file at public/getsetgo/sessions.json, which was publicly downloadable.
+// static file at public/admin/sessions.json, which was publicly downloadable.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -262,7 +262,7 @@ function derivedCard(s, r, week) {
   };
 }
 
-/** Station illustrations live in public/getsetgo/stations/. A mapped image whose file isn't there yet is skipped. */
+/** Station illustrations live in public/admin/stations/. A mapped image whose file isn't there yet is skipped. */
 const missingImages = new Set();
 function imageFor(name) {
   const image = curated.images[name];

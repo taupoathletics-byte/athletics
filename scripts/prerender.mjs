@@ -57,9 +57,8 @@ ${listed.map((p) => `  <url><loc>${SITE_URL}${p.path}</loc><lastmod>${today}</la
 writePage(join(dist, 'robots.txt'), `# Taupō Athletics Club — ${SITE_URL}
 User-agent: *
 Allow: /
-Disallow: /getsetgo/
 Disallow: /api/
-Disallow: /admin/
+Disallow: /admin
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `)

@@ -6,7 +6,7 @@ import vm from 'node:vm';
 const problems = [];
 const check = (c, m) => { if (!c) problems.push(m); };
 
-const src = readFileSync(new URL('../public/getsetgo/script.js', import.meta.url), 'utf8');
+const src = readFileSync(new URL('../public/admin/script.js', import.meta.url), 'utf8');
 const sandbox = {
   console, setTimeout, clearTimeout,
   document: {
@@ -15,7 +15,7 @@ const sandbox = {
     addEventListener() {},
   },
   window: { prompt: () => null, alert() {}, addEventListener() {}, open: () => null },
-  location: { pathname: '/getsetgo/', search: '' },
+  location: { pathname: '/admin', search: '' },
   fetch: async () => ({ ok: false, status: 401, json: async () => ({}), text: async () => '' }),
 };
 sandbox.globalThis = sandbox;

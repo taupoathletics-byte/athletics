@@ -82,7 +82,7 @@ ${rows}
 </tbody>
 </table>
 <footer>
-Final night: <b>Thu 1 Apr 2027 — Mini meet + prizegiving</b> (no rotations). Fitness circuits are obstacle courses with balance stations (different every series). The &#8635; backup activity uses the <b>same equipment</b> as the main game — no extra gear to bring out. Full station detail + equipment: taupoathletics.vercel.app/getsetgo
+Final night: <b>Thu 1 Apr 2027 — Mini meet + prizegiving</b> (no rotations). Fitness circuits are obstacle courses with balance stations (different every series). The &#8635; backup activity uses the <b>same equipment</b> as the main game — no extra gear to bring out. Full station detail + equipment: taupoathletics.org.nz/admin
 </footer>
 </body></html>`;
 

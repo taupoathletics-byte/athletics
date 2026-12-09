@@ -139,8 +139,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[c]));
 
-const src = readFileSync(new URL('../public/getsetgo/script.js', import.meta.url), 'utf8');
-const dashSrc = readFileSync(new URL('../public/getsetgo/stations.js', import.meta.url), 'utf8');
+const src = readFileSync(new URL('../public/admin/script.js', import.meta.url), 'utf8');
+const dashSrc = readFileSync(new URL('../public/admin/stations.js', import.meta.url), 'utf8');
 function makeEl() {
   return {
     innerHTML: '', textContent: '', value: '', disabled: false, dataset: {},
@@ -158,7 +158,7 @@ const sandbox = {
     addEventListener() {},
   },
   window: { prompt: () => null, alert() {}, addEventListener() {}, scrollTo() {}, GSGCards: { shortDate: (d) => d, longDate: (d) => d, splitStep: (x) => [x, ''] } },
-  location: { pathname: '/getsetgo/', search: '' },
+  location: { pathname: '/admin', search: '' },
   fetch: async () => ({ ok: false, status: 401, json: async () => ({}), text: async () => '' }),
 };
 sandbox.globalThis = sandbox;

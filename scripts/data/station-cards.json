@@ -4,223 +4,223 @@
     "Every series gets a card per station per week. Cards listed here are hand-condensed; every other card is built automatically from the Notion Rotations board by scripts/build_sessions.mjs and marked for review.",
     "Source precedence: the current Get Set Go Rotations board → the current 2026–27 weekly lessons → older drafts (reference only). Nothing here may contradict the Rotations board; where the board is silent, the card says so in `review` instead of inventing content.",
     "Committee edits made in the portal are saved to the Notion database 'Get Set Go — Station Cards' as overrides and never touch this file or the Rotations board.",
-    "An image is only used once its file exists in public/getsetgo/stations/ — the build skips (and lists) any that are missing, so the card shows a placeholder instead of a broken image."
+    "An image is only used once its file exists in public/admin/stations/ — the build skips (and lists) any that are missing, so the card shows a placeholder instead of a broken image."
   ],
   "images": {
     "Traffic Lights": {
-      "src": "/getsetgo/stations/traffic-lights.jpg",
+      "src": "/admin/stations/traffic-lights.jpg",
       "alt": "Cartoon of young children running and changing direction among cones on grass"
     },
     "Circus Throws": {
-      "src": "/getsetgo/stations/circus-throws.jpg",
+      "src": "/admin/stations/circus-throws.jpg",
       "alt": "Cartoon of young children throwing a soft toy towards hoops and buckets"
     },
     "Animal Trail": {
-      "src": "/getsetgo/stations/animal-trail.jpg",
+      "src": "/admin/stations/animal-trail.jpg",
       "alt": "Cartoon of children crawling, jumping and stepping over low foam hurdles and markers"
     },
     "Scissor Basics": {
-      "src": "/getsetgo/stations/scissor-basics.jpg",
+      "src": "/admin/stations/scissor-basics.jpg",
       "alt": "Cartoon of a child doing a scissor jump between two cones beside a high jump mat",
       "note": "Illustration only — use a breakaway elastic, never a bar, and land on the mat"
     },
     "Circle Dodge Ball": {
-      "src": "/getsetgo/stations/circle-dodge-ball.jpg",
+      "src": "/admin/stations/circle-dodge-ball.jpg",
       "alt": "Cartoon of young children dodging soft balls rolled gently along the grass inside a coned circle"
     },
     "Force Back — beanbags": {
-      "src": "/getsetgo/stations/force-back-beanbags.jpg",
+      "src": "/admin/stations/force-back-beanbags.jpg",
       "alt": "Cartoon of a child throwing a beanbag overarm towards partners standing behind cones"
     },
     "Superhero Training": {
-      "src": "/getsetgo/stations/superhero-training.jpg",
+      "src": "/admin/stations/superhero-training.jpg",
       "alt": "Cartoon of children on a superhero circuit: arms-out flying, crab walk, low hurdles, balance blocks, beanbag on head and a star jump"
     },
     "Half-and-Half Relays": {
-      "src": "/getsetgo/stations/half-and-half-relays.jpg",
+      "src": "/admin/stations/half-and-half-relays.jpg",
       "alt": "Cartoon of children in lanes handing a beanbag from hand to hand"
     },
     "Dragon's Tail": {
-      "src": "/getsetgo/stations/dragons-tail.jpg",
+      "src": "/admin/stations/dragons-tail.jpg",
       "alt": "Cartoon of children in a coned circle, one gently reaching for a soft ribbon tail"
     },
     "Long Chase Ball": {
-      "src": "/getsetgo/stations/long-chase-ball.jpg",
+      "src": "/admin/stations/long-chase-ball.jpg",
       "alt": "Cartoon of a child throwing a beanbag overarm at a target from behind a line"
     },
     "Move and Exchange": {
-      "src": "/getsetgo/stations/move-and-exchange.jpg",
+      "src": "/admin/stations/move-and-exchange.jpg",
       "alt": "Cartoon of a running child placing a beanbag into a partner's open hand between cones"
     },
     "Dead Ants": {
-      "src": "/getsetgo/stations/dead-ants.jpg",
+      "src": "/admin/stations/dead-ants.jpg",
       "alt": "Cartoon of young children playing a gentle tag game in a wide coned space"
     },
     "Partner Kicking": {
-      "src": "/getsetgo/stations/partner-kicking.jpg",
+      "src": "/admin/stations/partner-kicking.jpg",
       "alt": "Cartoon of two children passing a soft football to each other between cone goals"
     },
     "Pirate Island": {
-      "src": "/getsetgo/stations/pirate-island.jpg",
+      "src": "/admin/stations/pirate-island.jpg",
       "alt": "Cartoon of children on a pirate circuit: balance blocks, hoops, a crawl arch, low hurdles and a treasure chest"
     },
     "Skipping Experiments": {
-      "src": "/getsetgo/stations/skipping-experiments.jpg",
+      "src": "/admin/stations/skipping-experiments.jpg",
       "alt": "Cartoon of a child skipping between cones while friends clap along"
     },
     "Crazy Kickers": {
-      "src": "/getsetgo/stations/crazy-kickers.jpg",
+      "src": "/admin/stations/crazy-kickers.jpg",
       "alt": "Cartoon of children dribbling soft balls through a winding cone route towards a cone goal"
     },
     "Frogs and Flies": {
-      "src": "/getsetgo/stations/frogs-and-flies.jpg",
+      "src": "/admin/stations/frogs-and-flies.jpg",
       "alt": "Cartoon illustration for the Frogs and Flies station"
     },
     "Measure Your Hop": {
-      "src": "/getsetgo/stations/measure-your-hop.jpg",
+      "src": "/admin/stations/measure-your-hop.jpg",
       "alt": "Cartoon illustration for the Measure Your Hop station"
     },
     "T-ball Strike": {
-      "src": "/getsetgo/stations/t-ball-strike.jpg",
+      "src": "/admin/stations/t-ball-strike.jpg",
       "alt": "Cartoon illustration for the T-ball Strike station"
     },
     "Super Strikers": {
-      "src": "/getsetgo/stations/super-strikers.jpg",
+      "src": "/admin/stations/super-strikers.jpg",
       "alt": "Cartoon illustration for the Super Strikers station"
     },
     "Frosty's Winter Trail": {
-      "src": "/getsetgo/stations/frosty-s-winter-trail.jpg",
+      "src": "/admin/stations/frosty-s-winter-trail.jpg",
       "alt": "Cartoon illustration for the Frosty's Winter Trail station"
     },
     "Jump and Freeze — revisit": {
-      "src": "/getsetgo/stations/jump-and-freeze-revisit.jpg",
+      "src": "/admin/stations/jump-and-freeze-revisit.jpg",
       "alt": "Cartoon illustration for the Jump and Freeze — revisit station"
     },
     "Long Jump Journey": {
-      "src": "/getsetgo/stations/long-jump-journey.jpg",
+      "src": "/admin/stations/long-jump-journey.jpg",
       "alt": "Cartoon illustration for the Long Jump Journey station"
     },
     "Cat & Mouse": {
-      "src": "/getsetgo/stations/cat-mouse.jpg",
+      "src": "/admin/stations/cat-mouse.jpg",
       "alt": "Cartoon illustration for the Cat & Mouse station"
     },
     "Push Throw Hoop": {
-      "src": "/getsetgo/stations/push-throw-hoop.jpg",
+      "src": "/admin/stations/push-throw-hoop.jpg",
       "alt": "Cartoon illustration for the Push Throw Hoop station"
     },
     "Clever Catchers — return": {
-      "src": "/getsetgo/stations/clever-catchers-return.jpg",
+      "src": "/admin/stations/clever-catchers-return.jpg",
       "alt": "Cartoon illustration for the Clever Catchers — return station"
     },
     "Catch and Chase": {
-      "src": "/getsetgo/stations/catch-and-chase.jpg",
+      "src": "/admin/stations/catch-and-chase.jpg",
       "alt": "Cartoon illustration for the Catch and Chase station"
     },
     "Space Station": {
-      "src": "/getsetgo/stations/space-station.jpg",
+      "src": "/admin/stations/space-station.jpg",
       "alt": "Cartoon illustration for the Space Station station"
     },
     "Step and Run — recap": {
-      "src": "/getsetgo/stations/step-and-run-recap.jpg",
+      "src": "/admin/stations/step-and-run-recap.jpg",
       "alt": "Cartoon illustration for the Step and Run — recap station"
     },
     "Hurdle Trail": {
-      "src": "/getsetgo/stations/hurdle-trail.jpg",
+      "src": "/admin/stations/hurdle-trail.jpg",
       "alt": "Cartoon illustration for the Hurdle Trail station"
     },
     "Scissor Jump Review": {
-      "src": "/getsetgo/stations/scissor-jump-review.jpg",
+      "src": "/admin/stations/scissor-jump-review.jpg",
       "alt": "Cartoon illustration for the Scissor Jump Review station"
     },
     "High Jump Choices": {
-      "src": "/getsetgo/stations/high-jump-choices.jpg",
+      "src": "/admin/stations/high-jump-choices.jpg",
       "alt": "Cartoon illustration for the High Jump Choices station"
     },
     "Ballrush — change directions": {
-      "src": "/getsetgo/stations/ballrush-change-directions.jpg",
+      "src": "/admin/stations/ballrush-change-directions.jpg",
       "alt": "Cartoon illustration for the Ballrush — change directions station"
     },
     "Dragons Tail — dodge": {
-      "src": "/getsetgo/stations/dragons-tail-dodge.jpg",
+      "src": "/admin/stations/dragons-tail-dodge.jpg",
       "alt": "Cartoon illustration for the Dragons Tail — dodge station"
     },
     "Crazy Kickers — control": {
-      "src": "/getsetgo/stations/crazy-kickers-control.jpg",
+      "src": "/admin/stations/crazy-kickers-control.jpg",
       "alt": "Cartoon illustration for the Crazy Kickers — control station"
     },
     "Partner Kicking — accuracy": {
-      "src": "/getsetgo/stations/partner-kicking-accuracy.jpg",
+      "src": "/admin/stations/partner-kicking-accuracy.jpg",
       "alt": "Cartoon illustration for the Partner Kicking — accuracy station"
     },
     "Farmyard Fitness": {
-      "src": "/getsetgo/stations/farmyard-fitness.jpg",
+      "src": "/admin/stations/farmyard-fitness.jpg",
       "alt": "Cartoon illustration for the Farmyard Fitness station"
     },
     "Rippa Tag": {
-      "src": "/getsetgo/stations/rippa-tag.jpg",
+      "src": "/admin/stations/rippa-tag.jpg",
       "alt": "Cartoon illustration for the Rippa Tag station"
     },
     "Chain Tag — skipping": {
-      "src": "/getsetgo/stations/chain-tag-skipping.jpg",
+      "src": "/admin/stations/chain-tag-skipping.jpg",
       "alt": "Cartoon illustration for the Chain Tag — skipping station"
     },
     "Cricket Hit": {
-      "src": "/getsetgo/stations/cricket-hit.jpg",
+      "src": "/admin/stations/cricket-hit.jpg",
       "alt": "Cartoon illustration for the Cricket Hit station"
     },
     "Super Strikers — moving ball": {
-      "src": "/getsetgo/stations/super-strikers-moving-ball.jpg",
+      "src": "/admin/stations/super-strikers-moving-ball.jpg",
       "alt": "Cartoon illustration for the Super Strikers — moving ball station"
     },
     "Power Circuit": {
-      "src": "/getsetgo/stations/power-circuit.jpg",
+      "src": "/admin/stations/power-circuit.jpg",
       "alt": "Cartoon illustration for the Power Circuit station"
     },
     "Half and Half Relay — revisit": {
-      "src": "/getsetgo/stations/half-and-half-relay-revisit.jpg",
+      "src": "/admin/stations/half-and-half-relay-revisit.jpg",
       "alt": "Cartoon illustration for the Half and Half Relay — revisit station"
     },
     "Smooth Relay": {
-      "src": "/getsetgo/stations/smooth-relay.jpg",
+      "src": "/admin/stations/smooth-relay.jpg",
       "alt": "Cartoon illustration for the Smooth Relay station"
     },
     "Tigers and Cheetahs": {
-      "src": "/getsetgo/stations/tigers-and-cheetahs.jpg",
+      "src": "/admin/stations/tigers-and-cheetahs.jpg",
       "alt": "Cartoon illustration for the Tigers and Cheetahs station"
     },
     "Team Dodge Challenge": {
-      "src": "/getsetgo/stations/team-dodge-challenge.jpg",
+      "src": "/admin/stations/team-dodge-challenge.jpg",
       "alt": "Cartoon illustration for the Team Dodge Challenge station"
     },
     "Target Toys — underarm recap": {
-      "src": "/getsetgo/stations/target-toys-underarm-recap.jpg",
+      "src": "/admin/stations/target-toys-underarm-recap.jpg",
       "alt": "Cartoon illustration for the Target Toys — underarm recap station"
     },
     "Force Back — overarm recap": {
-      "src": "/getsetgo/stations/force-back-overarm-recap.jpg",
+      "src": "/admin/stations/force-back-overarm-recap.jpg",
       "alt": "Cartoon illustration for the Force Back — overarm recap station"
     },
     "Challenge Trail": {
-      "src": "/getsetgo/stations/challenge-trail.jpg",
+      "src": "/admin/stations/challenge-trail.jpg",
       "alt": "Cartoon illustration for the Challenge Trail station"
     },
     "Long Jump — personal goal": {
-      "src": "/getsetgo/stations/long-jump-personal-goal.jpg",
+      "src": "/admin/stations/long-jump-personal-goal.jpg",
       "alt": "Cartoon illustration for the Long Jump — personal goal station"
     },
     "Long Jump — celebration": {
-      "src": "/getsetgo/stations/long-jump-celebration.jpg",
+      "src": "/admin/stations/long-jump-celebration.jpg",
       "alt": "Cartoon illustration for the Long Jump — celebration station"
     },
     "Mini Meet Zone 1": {
-      "src": "/getsetgo/stations/mini-meet-zone-1.jpg",
+      "src": "/admin/stations/mini-meet-zone-1.jpg",
       "alt": "Cartoon illustration for Mini Meet zone 1: Run and Dodge",
       "fallbacks": [
         "Traffic Lights"
       ]
     },
     "Mini Meet Zone 2": {
-      "src": "/getsetgo/stations/mini-meet-zone-2.jpg",
+      "src": "/admin/stations/mini-meet-zone-2.jpg",
       "alt": "Cartoon illustration for Mini Meet zone 2: Hop, Skip, Jump and Balance",
       "fallbacks": [
         "Skipping Experiments",
@@ -228,14 +228,14 @@
       ]
     },
     "Mini Meet Zone 3": {
-      "src": "/getsetgo/stations/mini-meet-zone-3.jpg",
+      "src": "/admin/stations/mini-meet-zone-3.jpg",
       "alt": "Cartoon illustration for Mini Meet zone 3: Throw, Push and Catch",
       "fallbacks": [
         "Circus Throws"
       ]
     },
     "Mini Meet Zone 4": {
-      "src": "/getsetgo/stations/mini-meet-zone-4.jpg",
+      "src": "/admin/stations/mini-meet-zone-4.jpg",
       "alt": "Cartoon illustration for Mini Meet zone 4: Kick, Strike and Relay",
       "fallbacks": [
         "Crazy Kickers",
@@ -244,19 +244,19 @@
       ]
     },
     "Jump and Freeze": {
-      "src": "/getsetgo/stations/jump-and-freeze.jpg",
+      "src": "/admin/stations/jump-and-freeze.jpg",
       "alt": "Cartoon illustration for the Jump and Freeze station"
     },
     "Beat Your Own Marker": {
-      "src": "/getsetgo/stations/beat-your-own-marker.jpg",
+      "src": "/admin/stations/beat-your-own-marker.jpg",
       "alt": "Cartoon illustration for the Beat Your Own Marker station"
     },
     "Step and Run — hurdles": {
-      "src": "/getsetgo/stations/step-and-run-hurdles.jpg",
+      "src": "/admin/stations/step-and-run-hurdles.jpg",
       "alt": "Cartoon illustration for the Step and Run hurdles station"
     },
     "Hurdle Rhythm": {
-      "src": "/getsetgo/stations/hurdle-rhythm.jpg",
+      "src": "/admin/stations/hurdle-rhythm.jpg",
       "alt": "Cartoon illustration for the Hurdle Rhythm station"
     }
   },

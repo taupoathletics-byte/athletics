@@ -51,7 +51,7 @@ const CLUB_ADMIN_EMAIL = 'secretary@taupoathletics.org.nz';
  *
  * The comparison happens SERVER-SIDE in /api/auth against ADMIN_PASSCODE. It
  * must never happen in this file: everything here is served publicly at
- * /getsetgo/script.js, so a credential written here is readable by anyone who
+ * /admin/script.js, so a credential written here is readable by anyone who
  * views the source — and that would hand out a session that can read every
  * child's name, age and attendance record.
  */
@@ -131,7 +131,7 @@ let adminLoggedIn = false;
    Run Sheets
    ============================================================ */
 /* The run sheets are fetched from the gated /api/sessions endpoint, not from a
-   static file. They used to live at public/getsetgo/sessions.json, which anyone
+   static file. They used to live at public/admin/sessions.json, which anyone
    could download without signing in. */
 function loadSessions() {
   authedFetch('/api/sessions').then(r => {

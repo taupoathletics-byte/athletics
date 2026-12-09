@@ -293,7 +293,7 @@ export default {
               "Club Series 1 package (condensed from the Rotations board)"
             ],
             "image": {
-              "src": "/getsetgo/stations/traffic-lights.jpg",
+              "src": "/admin/stations/traffic-lights.jpg",
               "alt": "Cartoon of young children running and changing direction among cones on grass",
               "note": ""
             },
@@ -344,7 +344,7 @@ export default {
               "Club Series 1 package (condensed from the Rotations board)"
             ],
             "image": {
-              "src": "/getsetgo/stations/circus-throws.jpg",
+              "src": "/admin/stations/circus-throws.jpg",
               "alt": "Cartoon of young children throwing a soft toy towards hoops and buckets",
               "note": ""
             },
@@ -407,7 +407,7 @@ export default {
               "Rotations board: S1 · R3"
             ],
             "image": {
-              "src": "/getsetgo/stations/animal-trail.jpg",
+              "src": "/admin/stations/animal-trail.jpg",
               "alt": "Cartoon of children crawling, jumping and stepping over low foam hurdles and markers",
               "note": ""
             },
@@ -461,7 +461,7 @@ export default {
               "Rotations board: S1 · R4"
             ],
             "image": {
-              "src": "/getsetgo/stations/scissor-basics.jpg",
+              "src": "/admin/stations/scissor-basics.jpg",
               "alt": "Cartoon of a child doing a scissor jump between two cones beside a high jump mat",
               "note": "Illustration only — use a breakaway elastic, never a bar, and land on the mat"
             },
@@ -622,7 +622,7 @@ export default {
               "Rotations board: Week B progression"
             ],
             "image": {
-              "src": "/getsetgo/stations/animal-trail.jpg",
+              "src": "/admin/stations/animal-trail.jpg",
               "alt": "Cartoon of children crawling, jumping and stepping over low foam hurdles and markers",
               "note": ""
             },
@@ -2236,7 +2236,7 @@ export default {
               "Week 7 lesson (Long jump)"
             ],
             "image": {
-              "src": "/getsetgo/stations/jump-and-freeze.jpg",
+              "src": "/admin/stations/jump-and-freeze.jpg",
               "alt": "Cartoon illustration for the Jump and Freeze station",
               "note": ""
             },
@@ -2443,7 +2443,7 @@ export default {
               "Week 8 lesson (Long jump)"
             ],
             "image": {
-              "src": "/getsetgo/stations/beat-your-own-marker.jpg",
+              "src": "/admin/stations/beat-your-own-marker.jpg",
               "alt": "Cartoon illustration for the Beat Your Own Marker station",
               "note": ""
             },
@@ -5559,7 +5559,7 @@ export default {
               "Club rules"
             ],
             "image": {
-              "src": "/getsetgo/stations/traffic-lights.jpg",
+              "src": "/admin/stations/traffic-lights.jpg",
               "alt": "Cartoon illustration for Mini Meet zone 1: Run and Dodge",
               "note": ""
             },
@@ -5615,7 +5615,7 @@ export default {
               "Club rules"
             ],
             "image": {
-              "src": "/getsetgo/stations/animal-trail.jpg",
+              "src": "/admin/stations/animal-trail.jpg",
               "alt": "Cartoon illustration for Mini Meet zone 2: Hop, Skip, Jump and Balance",
               "note": ""
             },
@@ -5675,7 +5675,7 @@ export default {
               "Club rules"
             ],
             "image": {
-              "src": "/getsetgo/stations/circus-throws.jpg",
+              "src": "/admin/stations/circus-throws.jpg",
               "alt": "Cartoon illustration for Mini Meet zone 3: Throw, Push and Catch",
               "note": ""
             },

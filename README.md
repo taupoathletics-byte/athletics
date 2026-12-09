@@ -246,7 +246,7 @@ in the editor; their names print on that card.
 
 **Adding station pictures.** Drop the files in a folder and run
 `npm run add:images -- path/to/folder`. Files are matched by activity name
-(`01_dead_ants.png` → `public/getsetgo/stations/dead-ants.jpg`), or by the
+(`01_dead_ants.png` → `public/admin/stations/dead-ants.jpg`), or by the
 Series 5–9 package layout (`assets/series5/weekA/station1.png` → that night's
 activity; `assets/mini_meet/zone1.png` → Mini Meet zone 1), cropped to
 16:9, compressed, and the cards are rebuilt. The mapping lives in `images` in

@@ -1,4 +1,4 @@
-// Exercises the Run Jump Throw render functions from public/getsetgo/script.js
+// Exercises the Run Jump Throw render functions from public/admin/script.js
 // against the real merged payload (timetable + activity library), in a stubbed
 // DOM. Catches the class of bug a syntax check cannot: undefined values baked
 // into markup, headings emitted with nothing under them, or a station rendering
@@ -13,7 +13,7 @@ import { withLibrary } from '../api/rjt.mjs';
 
 const merged = withLibrary(runJumpThrow, library);
 
-const src = readFileSync(new URL('../public/getsetgo/script.js', import.meta.url), 'utf8');
+const src = readFileSync(new URL('../public/admin/script.js', import.meta.url), 'utf8');
 
 /** Minimal element stub: the renderers only set innerHTML and bind listeners. */
 function makeEl() {
@@ -44,7 +44,7 @@ const sandbox = {
     addEventListener() {},
   },
   window: { prompt: () => null, alert() {}, addEventListener() {} },
-  location: { pathname: '/getsetgo/', search: '' },
+  location: { pathname: '/admin', search: '' },
   fetch: async () => ({ ok: false, status: 401, json: async () => ({}), text: async () => '' }),
 };
 sandbox.globalThis = sandbox;

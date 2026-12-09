@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/getsetgo/(.*)", "destination": "/getsetgo/index.html" }
+    { "source": "/admin/attendance", "destination": "/admin/index.html" }
   ],
   "headers": [
     {
@@ -20,13 +20,6 @@
       ]
     },
     {
-      "source": "/getsetgo/(.*)",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" }
-      ]
-    },
-    {
       "source": "/my-results",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -39,8 +32,18 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
       "source": "/admin/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
     },
     {
       "source": "/api/(.*)",
@@ -53,6 +56,16 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/getsetgo",
+      "destination": "/admin",
+      "permanent": true
+    },
+    {
+      "source": "/getsetgo/(.*)",
+      "destination": "/admin/$1",
+      "permanent": true
+    },
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.taupoathletics.org.nz" }],

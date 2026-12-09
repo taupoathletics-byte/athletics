@@ -157,8 +157,8 @@ const manySteps = await post({ action: 'save', key: base.key, edits: { steps: Ar
 check('save: rejects more than 12 steps', manySteps.code === 400, `got ${manySteps.code}`);
 const badRef = await post({ action: 'save', key: base.key, edits: { imageRef: 'https://evil.example/x.png' } });
 check('save: image must be built-in or a Notion upload', badRef.code === 400, `got ${badRef.code}`);
-const builtIn = await post({ action: 'save', key: 's1-B-1', edits: { imageRef: '/getsetgo/stations/traffic-lights.jpg' } });
-check('save: a built-in station image can be reused', builtIn.code === 200 && builtIn.json.override.imageRef === '/getsetgo/stations/traffic-lights.jpg', builtIn.body);
+const builtIn = await post({ action: 'save', key: 's1-B-1', edits: { imageRef: '/admin/stations/traffic-lights.jpg' } });
+check('save: a built-in station image can be reused', builtIn.code === 200 && builtIn.json.override.imageRef === '/admin/stations/traffic-lights.jpg', builtIn.body);
 const fakeImg = await post({ action: 'save', key: base.key, edits: {}, image: { dataUrl: 'data:image/png;base64,' + Buffer.from('<svg onload=alert(1)>').toString('base64'), filename: 'x.png' } });
 check('save: rejects a file that is not really an image', fakeImg.code === 400, `got ${fakeImg.code}`);
 

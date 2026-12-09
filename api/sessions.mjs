@@ -1,6 +1,6 @@
 // Vercel serverless function — the Get Set Go run sheets.
 //
-// GATED. These run sheets used to sit at public/getsetgo/sessions.json, where
+// GATED. These run sheets used to sit at public/admin/sessions.json, where
 // the login screen hid them from view but anyone with the URL could download
 // them (the file was served statically, no session required). They are now
 // served only to a signed-in admin from api/_data/sessions.mjs, which is never
